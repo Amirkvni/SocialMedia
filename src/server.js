@@ -1,20 +1,26 @@
-const app = require("./app");
-const { mongoose } = require("mongoose");
 const dotenv = require("dotenv");
-const http = require("http");
-const { Server } = require("socket.io");
-console.log("EMAIL_HOST:", process.env.EMAIL_HOST);
-console.log("EMAIL_PORT:", process.env.EMAIL_PORT);
-console.log("EMAIL_USER:", process.env.EMAIL_USER);
-console.log("EMAIL_PASS:", process.env.EMAIL_PASS ? "EXISTS" : "MISSING");
-console.log(process.env.NODE_ENV);
+const path = require("path");
 
-// Load ENV
+// Load ENV before importing app and other modules
+const envPath = path.resolve(__dirname, "../.env");
+
+if (process.env.NODE_ENV !== "production") {
+  dotenv.config({ path: envPath });
+}
+
 const productionMode = process.env.NODE_ENV === "production";
 
-if (!productionMode) {
-  dotenv.config();
-}
+// Now load application modules
+const app = require("./app");
+const mongoose = require("mongoose");
+const http = require("http");
+const { Server } = require("socket.io");
+
+console.log("Cloudinary Config:", {
+  cloudName: !!process.env.CLOUDINARY_CLOUD_NAME,
+  apiKey: !!process.env.CLOUDINARY_API_KEY,
+  apiSecret: !!process.env.CLOUDINARY_API_SECRET,
+});
 
 // Create HTTP Server
 const server = http.createServer(app);

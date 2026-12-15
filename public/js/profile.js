@@ -147,13 +147,13 @@ if (modal) {
 
       const avatar = document.createElement("img");
       avatar.className = "follow-user-avatar";
-      avatar.src = user.profilePicture || "/images/defaultUserIcon.png";
+      avatar.src = user.profilePicture || "/images/general/defaultUserIcon.png";
       avatar.alt = user.username;
 
       avatar.addEventListener(
         "error",
         () => {
-          avatar.src = "/images/defaultUserIcon.png";
+          avatar.src = "/images/general/defaultUserIcon.png";
         },
         { once: true },
       );

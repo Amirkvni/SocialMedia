@@ -11,6 +11,8 @@ const { sendEmail } = require("./../../services/mail.service");
 const {
   emailVerificationTemplate,
 } = require("./../../services/emailTemplates");
+const uploadToCloudinary = require("../../utils/uploadToCloudinary");
+
 exports.editProfile = async (req, res, next) => {
   try {
     const user = await UserModel.findOne({ _id: req.user._id });
@@ -56,7 +58,12 @@ exports.updateProfile = async (req, res, next) => {
 
     // Update profile picture
     if (req.file) {
-      user.profilePicture = `/images/profiles/${req.file.filename}`;
+      const result = await uploadToCloudinary(
+        req.file.path,
+        "neko-social/profiles",
+      );
+
+      user.profilePicture = result.secure_url;
     }
 
     await user.save();

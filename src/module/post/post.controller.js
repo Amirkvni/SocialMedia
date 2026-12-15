@@ -12,6 +12,7 @@ const FollowRequestModel = require("./../../models/FollowRequest");
 const fs = require("fs/promises");
 const path = require("path");
 const moment = require("moment/moment");
+const uploadToCloudinary = require("../../utils/uploadToCloudinary");
 const { default: mongoose } = require("mongoose");
 
 exports.uploadPostView = async (req, res, next) => {
@@ -42,6 +43,7 @@ exports.createPost = async (req, res, next) => {
     const mediaType = req.file.mimetype.startsWith("video/")
       ? "video"
       : "image";
+    const result = await uploadToCloudinary(req.file.path, "neko-social/posts");
 
     const tags = hashtags
       ? hashtags
@@ -55,8 +57,8 @@ exports.createPost = async (req, res, next) => {
     await PostModel.create({
       media: {
         type: mediaType,
-        filename: req.file.filename,
-        path: mediaUrlPath,
+        filename: result.public_id,
+        path: result.secure_url,
       },
       description,
       hashtags: tags,

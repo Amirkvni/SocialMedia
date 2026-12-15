@@ -3,7 +3,7 @@ const UserModel = require("../../models/User");
 const FollowModel = require("../../models/Follow");
 const fs = require("fs/promises");
 const path = require("path");
-
+const uploadToCloudinary = require("../../utils/uploadToCloudinary");
 exports.createStory = async (req, res, next) => {
   try {
     const user = req.user;
@@ -25,13 +25,13 @@ exports.createStory = async (req, res, next) => {
       req.flash("error", "Invalid media format.");
       return res.redirect("/home");
     }
-
+    const result = await uploadToCloudinary(file.path, "neko-social/stories");
     // Create story
     await StoryModel.create({
       user: user._id,
       media: {
-        path: `/images/stories/${file.filename}`,
-        filename: file.filename,
+        path: result.secure_url,
+        filename: result.public_id,
         type: mediaType,
       },
       expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),

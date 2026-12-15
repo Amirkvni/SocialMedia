@@ -41,7 +41,7 @@
               <a href="/<%= chatUser.username%>"
               >
               <img
-                src="<%= chatUser.profilePicture || '/images/defaultUserIcon.png' %>"
+                src="<%= chatUser.profilePicture || '/images/general/defaultUserIcon.png' %>"
                 alt="<%= chatUser.username %>"
               />
               </a>
@@ -88,7 +88,7 @@
                     <a href="/<%= chatUser.username %>">
                     <img
                       class="message-avatar"
-                      src="<%= chatUser.profilePicture || '/images/defaultUserIcon.png' %>"
+                      src="<%= chatUser.profilePicture || '/images/general/defaultUserIcon.png' %>"
                       alt=""
                     />
                     </a>
@@ -107,7 +107,7 @@
 >
   <div class="shared-post-header">
     <img
-      src="<%= sharedPost.user?.profilePicture || '/images/defaultUserIcon.png' %>"
+      src="<%= sharedPost.user?.profilePicture || '/images/general/defaultUserIcon.png' %>"
       alt=""
     />
 
@@ -265,7 +265,7 @@
       if (!isSent) {
         const avatar = document.createElement("img");
         avatar.className = "message-avatar";
-        avatar.src = message.sender.profilePicture || "/images/defaultUserIcon.png";
+        avatar.src = message.sender.profilePicture || "/images/general/defaultUserIcon.png";
         avatar.alt = "";
         messageRow.appendChild(avatar);
       }
@@ -611,7 +611,7 @@ async function openNewMessageModal() {
             const username = userItem.querySelector(".search-user-username");
             const name = userItem.querySelector(".search-user-name");
 
-            avatar.src = user.profilePicture || "/images/defaultUserIcon.png";
+            avatar.src = user.profilePicture || "/images/general/defaultUserIcon.png";
             avatar.alt = user.username;
             username.textContent = user.username;
             name.textContent = user.name || "";
