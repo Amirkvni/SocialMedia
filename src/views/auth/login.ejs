@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+
+  <body class="auth-page">
+    <section id="auth-container">
+      <form id="auth-form" method="post" action="/">
+        <header>
+          <h2 class="text-3xl">Welcome back 🌞</h2>
+
+          <p class="auth-subtitle">Login to continue your journey.</p>
+        </header>
+
+        <main>
+          <!-- Username / Email -->
+          <div class="auth-input-card">
+            <label for="login_identifier" class="font-Poppins-Medium">
+              Email or Username
+            </label>
+
+            <div class="input-card">
+              <input
+                id="login_identifier"
+                name="identifier"
+                type="text"
+                class="auth-input"
+                placeholder="Enter your email or username"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="auth-input-card">
+            <label for="login_password" class="font-Poppins-Medium">
+              Password
+            </label>
+
+            <div class="input-card">
+              <input
+                id="login_password"
+                name="password"
+                type="password"
+                class="auth-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Recovery -->
+          <div class="auth-recovery">
+            <span>Forgot your password?</span>
+
+            <a href="#"> Recover it </a>
+          </div>
+        </main>
+
+        <!-- Login Button -->
+        <footer>
+          <button type="submit" class="bg-indigo-700 text-white rounded-sm">
+            Login
+          </button>
+        </footer>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span>OR</span>
+        </div>
+
+        <!-- Extra Actions -->
+        <div class="auth-secondary-actions">
+          <button type="button" id="google-login" class="auth-google-btn">
+            <span class="google-icon">G</span>
+            Continue with Google
+          </button>
+
+          <a href="/register" class="auth-register-btn">
+            Create new account
+            <span>→</span>
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <div class="image-bg"></div>
+
+    <!-- SweetAlert2 -->
+    
+<script src="/js/sweetalert2.all.min.js"></script>
+
+<script>
+    const messages = <%- JSON.stringify(
+        locals.messages || {}
+    ).replace(/</g, '\\u003c') %>;
+
+    const errors = messages.error || [];
+    const successes = messages.success || [];
+
+    if (errors.length > 0) {
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "error",
+            title: errors[0],
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true
+        });
+    }
+
+    else if (successes.length > 0) {
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "success",
+            title: successes[0],
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true
+        });
+    }
+</script>
+
+</body>
+
+  </body>
+</html>

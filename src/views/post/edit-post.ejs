@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/edit-post.css">
+</head>
+<body>
+    
+<div class="edit-post-page">
+  <div class="edit-post-container">
+
+    <header class="edit-post-header">
+      <h2>Edit post</h2>
+      <a href="/<%= user.username %>" class="close-edit">
+        &times;
+      </a>
+    </header>
+
+    <form
+      action="/posts/<%= post._id %>/edit"
+      method="POST"
+      class="edit-post-form"
+    >
+
+      <!-- Media Preview -->
+      <div class="edit-post-media">
+        <% if (post.media?.type === "video") { %>
+          <video controls>
+            <source
+              src="/images/posts/<%= post.media.filename %>"
+              type="video/mp4"
+            />
+          </video>
+        <% } else { %>
+          <img
+            src="/images/posts/<%= post.media.filename %>"
+            alt="Post image"
+          />
+        <% } %>
+      </div>
+
+      <!-- Edit Details -->
+      <div class="edit-post-details">
+
+        <div class="edit-post-user">
+          <img
+            src="<%= user.profilePicture || '/images/defaultUserIcon.png' %>"
+            alt="<%= user.username %>"
+          />
+
+          <div>
+            <strong><%= user.username %></strong>
+            <span>Edit your post</span>
+          </div>
+        </div>
+
+        <div class="edit-post-fields">
+
+          <label for="caption">Caption</label>
+
+          <textarea
+            id="caption"
+            name="caption"
+            maxlength="2200"
+            placeholder="Write a caption..."
+          ><%= post.description || "" %></textarea>
+
+          <div class="caption-counter">
+            <span id="caption-count"><%= (post.description || "").length %></span>
+            / 2,200
+          </div>
+
+          <label for="hashtags">Hashtags</label>
+
+          <input
+            type="text"
+            id="hashtags"
+            name="hashtags"
+            value="<%= (post.hashtags || []).join(' ') %>"
+            placeholder="#technology #coding"
+          />
+
+          <p class="edit-post-hint">
+            Separate hashtags with spaces.
+          </p>
+
+        </div>
+
+        <div class="edit-post-actions">
+          <a
+            href="/<%= user.username %>"
+            class="cancel-edit-btn"
+          >
+            Cancel
+          </a>
+
+          <button type="submit" class="save-edit-btn">
+            Save changes
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const caption = document.getElementById("caption");
+  const captionCount = document.getElementById("caption-count");
+
+  caption.addEventListener("input", () => {
+    captionCount.textContent = caption.value.length;
+  });
+</script>
+</body>
+</html>

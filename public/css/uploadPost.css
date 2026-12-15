@@ -1,0 +1,354 @@
+/* =========================
+   Upload Post - Base Styles
+========================= */
+
+#post-upload-body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+#post-upload-wrapper {
+  width: 100%;
+  min-height: 88vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+#post-upload-wrapper form {
+  width: 100%;
+  max-width: 1380px;
+}
+
+#post-upload-container {
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.144);
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 40px;
+  padding: 56px;
+}
+
+.post-upload-box {
+  width: 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.file-upload-title {
+  font-size: 36px;
+  font-family: "Poppins-SemiBold", sans-serif;
+  color: #6060db;
+  margin: 0;
+}
+
+#file-upload-box {
+  width: 100%;
+  max-width: 480px;
+  min-height: 375px;
+  box-sizing: border-box;
+  background: #f2f2ff;
+  border: 2px dashed var(--indigo-color, #6060db);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 8px;
+  flex-direction: column;
+  padding: 24px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#file-upload-box:hover {
+  background: #e9e9ff;
+  border-color: #3c3cb2;
+}
+
+.upload-icon svg {
+  width: 112px;
+  height: 112px;
+  color: var(--indigo-color, #6060db);
+}
+
+.upload-file-txt {
+  font-size: 24px;
+  font-weight: bolder;
+  color: var(--indigo-color, #6060db);
+  text-align: center;
+}
+
+#browse-files {
+  background: var(--indigo-color, #6060db);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin-top: 28px;
+  box-shadow: 0 4px 12px rgba(96, 96, 219, 0.2);
+  text-align: center;
+}
+
+#file-upload-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#post-description {
+  width: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+
+#post-hashtags {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #4a4abe55;
+  padding: 0 16px;
+  height: 42px;
+  margin-top: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+#post-hashtags:focus,
+#post-description:focus {
+  border-color: #6060db;
+}
+
+#hashtags-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#upload-button {
+  font-size: 16px;
+  color: white;
+  background: #3c3cb2;
+  padding: 12px 22px;
+  border-radius: 6px;
+  transition: background 200ms ease;
+  cursor: pointer;
+  border: none;
+}
+
+#upload-button:hover {
+  background: var(--indigo-color, #6060db);
+}
+
+textarea {
+  resize: vertical;
+  padding: 12px;
+  font-family: "Poppins-Medium", sans-serif;
+  font-size: 16px;
+  border: 1px solid #4a4abe55;
+  outline: none;
+}
+
+#post-upload-container label {
+  display: inline-block;
+  font-family: "Poppins-Medium", sans-serif;
+}
+
+.requre-symbol {
+  color: red;
+}
+
+.alert {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.alert.error {
+  background: #fff0f0;
+  color: #b42318;
+}
+.narrow-sidebar {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  left: 8px;
+  color: black;
+  background: white;
+  row-gap: 40px;
+  justify-content: center;
+  padding: 0 20px;
+}
+.narrow-sidebar a {
+  color: black;
+}
+
+/* =========================
+   Tablets
+========================= */
+
+@media screen and (max-width: 1024px) {
+  #post-upload-wrapper {
+    padding: 24px 18px;
+  }
+
+  #post-upload-container {
+    padding: 36px;
+    gap: 28px;
+  }
+
+  .file-upload-title {
+    font-size: 30px;
+  }
+
+  #file-upload-box {
+    min-height: 320px;
+  }
+
+  .upload-icon svg {
+    width: 96px;
+    height: 96px;
+  }
+
+  .upload-file-txt {
+    font-size: 21px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media screen and (max-width: 768px) {
+  #post-upload-wrapper {
+    min-height: auto;
+    align-items: flex-start;
+    padding: 20px 14px 36px;
+  }
+  .narrow-sidebar {
+    display: none;
+  }
+  #post-upload-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    padding: 26px 20px;
+    border-radius: 10px;
+  }
+
+  .post-upload-box {
+    width: 100%;
+  }
+
+  .file-upload-title {
+    font-size: 27px;
+    margin-bottom: 4px;
+  }
+
+  #file-upload-box {
+    width: 100%;
+    max-width: none;
+    min-height: 260px;
+    margin-top: 16px;
+  }
+
+  .upload-icon svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .upload-file-txt {
+    font-size: 20px;
+  }
+
+  #browse-files {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  #post-description {
+    min-height: 130px;
+  }
+
+  #post-hashtags {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  #upload-button {
+    width: 100%;
+    padding: 13px 18px;
+  }
+
+  #post-upload-container .mt-4.flex.items-center.justify-end {
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media screen and (max-width: 400px) {
+  #post-upload-wrapper {
+    padding: 14px 10px 28px;
+  }
+
+  #post-upload-container {
+    padding: 22px 15px;
+    gap: 26px;
+  }
+
+  .file-upload-title {
+    font-size: 24px;
+  }
+
+  #file-upload-box {
+    min-height: 220px;
+    padding: 16px;
+  }
+
+  .upload-icon svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .upload-file-txt {
+    font-size: 18px;
+  }
+
+  #browse-files {
+    font-size: 14px;
+    margin-top: 16px;
+  }
+
+  textarea {
+    font-size: 14px;
+  }
+}
+.media-preview-container {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 15px;
+}
+
+.media-preview-container img,
+.media-preview-container video {
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  border-radius: 10px;
+}

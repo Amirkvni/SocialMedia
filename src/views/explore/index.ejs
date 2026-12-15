@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nokoSocial | Bookmarks</title>
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/exploreAndSaved.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+
+  <body>
+    <!-- Header/navbar -->
+    <%- include("../partials/mobile-sidebar",{ activePage: "explore" }) %>
+
+
+    <main class="container my-8 flex gap-10">
+      <!-- Sidebar -->
+      <%- include("../partials/sidebar", { activePage: "explore" }) %>
+      
+      
+    <!-- Explore Content -->
+    <section id="explore-content">
+    <header class="explore-header">
+    <div class="relative search-box rounded-xl flex items-center">
+        <span class="absolute search-icon top-2-5 left-3">
+        <!-- Search SVG فعلی خودت -->
+        </span>
+
+        <input
+        id="user-search-input"
+        placeholder="Search ..."
+        type="text"
+        class="bg-transparent px-8 w-full h-full"
+        autocomplete="off"
+        />
+    </div>
+
+    <div id="search-results" class="search-results hidden"></div>
+    </header>
+
+    <% if (posts && posts.length > 0) { %>
+          <div class="explore-grid">
+        <% posts.forEach((post) => { %>
+            <a
+            href="/posts/<%= post._id %>"
+            class="explore-post"
+            aria-label="View post"
+            >
+                <% if (post.media.type === "video") { %>
+                            <video
+                            class="tweet-video"
+                            preload="metadata"
+                            data-post-id="<%= post._id %>"
+                            >
+                            <source src="<%= post.media.path %>" />
+                            </video>
+                        <% } else { %>
+
+                            
+                            <img
+                                src="<%= post.media.path %>"
+                                alt="<%= post.media.filename %>"
+                                loading="lazy"
+                            />
+
+                            <div class="explore-post-overlay">
+                                <span>
+                                <!-- Like icon -->
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="currentColor"
+                                    viewBox="0 0 24 24"
+                                    class="w-5 h-5"
+                                >
+                                    <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                                    2 5.42 4.42 3 7.5 3c1.74 0 3.41.81
+                                    4.5 2.09C13.09 3.81 14.76 3 16.5
+                                    3 19.58 3 22 5.42 22 8.5c0
+                                    3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                                    />
+                                </svg>
+
+                                <%= post.likesCount ? post.likesCount : 0 %>
+                                </span>
+
+                                <span>
+                                <!-- Comment icon -->
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    class="w-5 h-5"
+                                >
+                                    <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M7.5 8.25h9m-9 3.75h5.25M21 12a8.25
+                                    8.25 0 0 1-8.25 8.25 8.2 8.2 0
+                                    0 1-4.03-1.05L3 20.25l1.05-5.72A8.25
+                                    8.25 0 1 1 21 12Z"
+                                    />
+                                </svg>
+
+                                <%= post.commentsCount ? post.commentsCount : 0 %>
+                                </span>
+                            </div>
+            <% } %>
+        </a>
+
+         
+
+        <% }) %>
+        </div>
+    <% } else { %>
+        <div class="explore-empty">
+        <h2>No posts yet</h2>
+        <p>There are no posts to explore right now.</p>
+        </div>
+    <% } %>
+    </section>
+
+
+    </main>
+  <script>
+    const searchInput = document.getElementById("user-search-input");
+    const searchResults = document.getElementById("search-results");
+
+    let debounceTimer;
+    let activeController;
+
+    searchInput.addEventListener("input", () => {
+        clearTimeout(debounceTimer);
+
+        const query = searchInput.value.trim();
+
+        if (activeController) {
+        activeController.abort();
+        activeController = null;
+        }
+
+        if (!query) {
+        searchResults.innerHTML = "";
+        searchResults.classList.add("hidden");
+        return;
+        }
+
+        debounceTimer = setTimeout(async () => {
+        activeController = new AbortController();
+
+        try {
+            searchResults.classList.remove("hidden");
+            searchResults.innerHTML = "<p class='search-message'>Searching...</p>";
+
+            const response = await fetch(
+            `/explore/search?q=${encodeURIComponent(query)}`,
+            { signal: activeController.signal }
+            );
+
+            if (!response.ok) {
+            throw new Error("Search request failed");
+            }
+
+            const users = await response.json();
+
+            // ممکن است در فاصله درخواست قبلی، متن جست‌وجو تغییر کرده باشد.
+            if (searchInput.value.trim() !== query) return;
+
+            if (!users.length) {
+            searchResults.innerHTML =
+                "<p class='search-message'>No users found</p>";
+            return;
+            }
+
+            searchResults.innerHTML = users.map((user) => {
+            const avatar = user.profilePicture || "/images/defaultUserIcon.png";
+            const profileUrl = `/${encodeURIComponent(user.username)}`;
+
+            return `
+                <a href="${profileUrl}" class="search-user-result">
+                <img
+                    src="${avatar}"
+                    alt=""
+                    class="search-user-avatar"
+                />
+
+                <div class="search-user-info">
+                    <span class="search-user-username">
+                    ${escapeHTML(user.username)}
+                    ${user.isVerified ? '<span class="verified-badge">✓</span>' : ""}
+                    </span>
+
+                    <span class="search-user-name">
+                    ${escapeHTML(user.name || "")}
+                    </span>
+                </div>
+                </a>
+            `;
+            }).join("");
+        } catch (error) {
+            if (error.name !== "AbortError") {
+            searchResults.innerHTML =
+                "<p class='search-message'>Could not load results</p>";
+            }
+        }
+        }, 300);
+    });
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+        })[char]);
+    }
+  </script>
+  </body>
+
+</html>

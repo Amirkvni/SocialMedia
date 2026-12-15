@@ -1,0 +1,235 @@
+<!-- ==================== DESKTOP SIDEBAR ==================== -->
+<aside id="sidebar">
+  <!-- Profile -->
+  <article class="profile-card shadow px-4">
+    <a href="/<%= user.username %>">
+      <img
+        src="<%= user.profilePicture || 'images/defaultUserIcon.png' %>"
+        class="w-12 h-12 rounded-full"
+        alt="<%= user.name %>"
+      />
+    </a>
+
+    <a href="/<%= user.username %>">
+      <p class="user-profile-name text-gray-900 font-Poppins-Bold text-sm">
+        <%= user.name %>
+      </p>
+      <p class="font-Poppins-Light text-xs text-gray-500">
+        @<%= user.username %>
+      </p>
+    </a>
+  </article>
+
+  <!-- Desktop Navigation -->
+  <section class="my-4 shadow overflow-hidden" id="sidebar-links">
+    <a
+      class="nav-link <%= activePage === 'home' ? 'active-tab' : '' %>"
+      href="/home"
+    >
+      <span class="flex-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="w-5 h-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+          />
+        </svg>
+      </span>
+      <span>Home</span>
+    </a>
+
+    <a
+      class="nav-link <%= activePage === 'explore' ? 'active-tab' : '' %>"
+      href="/explore"
+    >
+      <span class="flex-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="w-5 h-5"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m21 21-4.35-4.35M11 8v6m-3-3h6"
+          />
+        </svg>
+      </span>
+      <span>Explore</span>
+    </a>
+    <a
+      class="nav-link <%= activePage === 'create-post' ? 'active-tab' : '' %>"
+      href="/posts/upload"
+    >
+      <span class="flex-center">
+        <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"          
+  class="w-5 h-5"
+>
+  <path d="M12 5V19" />
+  <path d="M5 12H19" />
+</svg>
+      </span>
+      <span>Create Post</span>
+    </a>
+    <a
+      class="nav-link <%= activePage === 'messages' ? 'active-tab' : '' %>"
+      href="/direct/inbox"
+    >
+      <span class="relative flex-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          width="24"
+          height="24"
+        >
+          <path d="M22 2L11 13" />
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+        </svg>
+        <% if (unreadMessagesCount > 0) { %>
+          <span class="absolute messages-count">
+            <%= unreadMessagesCount %>
+              
+            </span>
+            
+        <% } %>
+      </span>
+      <span>Messages</span>
+    </a>
+
+    <!-- Notifications -->
+    <div class="nav-link notification-toggle" style="cursor: pointer">
+      <div
+        class="sidebar-link"
+        aria-expanded="false"
+        aria-controls="notifications-panel"
+      >
+        <span class="flex-center relative">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="w-5 h-5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
+            />
+          </svg>
+          <span id="notification-count" class="notification-count absolute"></span>
+            
+        </span>
+      </div>
+      <span>Notifications</span>
+    </div>
+
+    <a
+      class="nav-link <%= activePage === 'saved' ? 'active-tab' : '' %>"
+      href="/<%= user.username %>/saved"
+    >
+      <span class="flex-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="w-5 h-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"
+          />
+        </svg>
+      </span>
+      <span>Saved</span>
+    </a>
+
+    <a class="nav-link" href="/accounts/edit">
+      <span class="flex-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="w-5 h-5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.397-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+          />
+        </svg>
+      </span>
+      <span>Settings</span>
+    </a>
+
+    <form action="/logout" method="POST"id="logout-form">
+      <button type="submit" class="nav-link logout-button">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Log out</span>
+      </button>
+    </form>
+  </section>
+
+
+</aside>
+
+<!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+
+<!-- Notifications panel: include only once -->
+<%- include("./notifications-panel",{isNotificationsPage: false}) %>
+
+<!-- ==================== NOTIFICATIONS SCRIPT ==================== -->
+<script src="/js/notifications.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="/js/logout.js"></script>

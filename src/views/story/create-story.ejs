@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Story</title>
+    <link rel="stylesheet" href="/css/create-story.css" />
+  </head>
+  <body>
+    <div class="story-page">
+      <header class="story-header">
+        <a href="/" class="back-button">
+          <span>←</span>
+        </a>
+
+        <h2>Create Story</h2>
+
+        <a href="/" class="close-button">✕</a>
+      </header>
+
+      <main class="story-container">
+        <section class="story-preview-section">
+          <div class="story-preview" id="storyPreview">
+            <div class="preview-placeholder" id="previewPlaceholder">
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                  <circle
+                    cx="8.5"
+                    cy="8.5"
+                    r="1.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M21 15L16 10L5 21"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                </svg>
+              </div>
+
+              <h3>Your story starts here</h3>
+              <p>Choose a photo or video to share with your followers.</p>
+
+              <label for="mediaInput" class="select-media-button">
+                Select from computer
+              </label>
+            </div>
+
+            <img id="imagePreview" class="media-preview" alt="Story preview" />
+
+            <video id="videoPreview" class="media-preview" controls></video>
+
+            <button type="button" id="removeMedia" class="remove-media">
+              ✕
+            </button>
+
+            <div class="preview-user">
+              <img
+                src="<%= user.profilePicture || '/images/defaultUserIcon.png' %>"
+                alt="Profile"
+              />
+              <span><%= user.username %></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="story-controls">
+          <div class="controls-heading">
+            <h3>Customize your story</h3>
+            <p>Share a moment with your followers.</p>
+          </div>
+
+          <form
+            action="/stories/upload"
+            method="POST"
+            enctype="multipart/form-data"
+            id="storyForm"
+          >
+            <input
+              type="file"
+              name="media"
+              id="mediaInput"
+              accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"
+              hidden
+              required
+            />
+
+            <label for="mediaInput" class="upload-area">
+              <span class="upload-area-icon">＋</span>
+              <span>
+                <strong>Choose media</strong>
+                <small>JPG, PNG, WEBP, MP4, WEBM</small>
+              </span>
+            </label>
+
+            <div class="selected-file" id="selectedFile">
+              <span class="file-icon">▧</span>
+              <div class="file-info">
+                <strong id="fileName">No file selected</strong>
+                <small id="fileSize"></small>
+              </div>
+            </div>
+
+            <div class="story-info">
+              <div class="info-icon">ⓘ</div>
+              <div>
+                <strong>Story duration</strong>
+                <p>Your story will automatically disappear after 24 hours.</p>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="share-story-button"
+              id="shareButton"
+              disabled
+            >
+              Share Story
+              <span>→</span>
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const mediaInput = document.getElementById("mediaInput");
+      const imagePreview = document.getElementById("imagePreview");
+      const videoPreview = document.getElementById("videoPreview");
+      const placeholder = document.getElementById("previewPlaceholder");
+      const removeButton = document.getElementById("removeMedia");
+      const fileName = document.getElementById("fileName");
+      const fileSize = document.getElementById("fileSize");
+      const selectedFile = document.getElementById("selectedFile");
+      const shareButton = document.getElementById("shareButton");
+
+      let previewURL = null;
+
+      function clearPreview() {
+        if (previewURL) {
+          URL.revokeObjectURL(previewURL);
+          previewURL = null;
+        }
+
+        imagePreview.src = "";
+        videoPreview.src = "";
+
+        imagePreview.style.display = "none";
+        videoPreview.style.display = "none";
+        placeholder.style.display = "flex";
+        removeButton.style.display = "none";
+
+        fileName.textContent = "No file selected";
+        fileSize.textContent = "";
+        selectedFile.classList.remove("active");
+
+        shareButton.disabled = true;
+        mediaInput.value = "";
+      }
+
+      mediaInput.addEventListener("change", () => {
+        const file = mediaInput.files[0];
+
+        if (!file) return;
+
+        const isImage = file.type.startsWith("image/");
+        const isVideo = file.type.startsWith("video/");
+
+        if (!isImage && !isVideo) {
+          alert("Please select a valid image or video.");
+          clearPreview();
+          return;
+        }
+
+        // Example limits: 10 MB for images, 100 MB for videos
+        const maxSize = isImage ? 10 * 1024 * 1024 : 100 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+          alert(
+            isImage
+              ? "Image size must be less than 10 MB."
+              : "Video size must be less than 100 MB.",
+          );
+
+          clearPreview();
+          return;
+        }
+
+        if (previewURL) URL.revokeObjectURL(previewURL);
+
+        previewURL = URL.createObjectURL(file);
+
+        placeholder.style.display = "none";
+        removeButton.style.display = "flex";
+
+        if (isImage) {
+          imagePreview.src = previewURL;
+          imagePreview.style.display = "block";
+          videoPreview.style.display = "none";
+        } else {
+          videoPreview.src = previewURL;
+          videoPreview.style.display = "block";
+          imagePreview.style.display = "none";
+        }
+
+        fileName.textContent = file.name;
+        fileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+        selectedFile.classList.add("active");
+        shareButton.disabled = false;
+      });
+
+      removeButton.addEventListener("click", clearPreview);
+
+      window.addEventListener("beforeunload", () => {
+        if (previewURL) URL.revokeObjectURL(previewURL);
+      });
+    </script>
+  </body>
+</html>

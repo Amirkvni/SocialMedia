@@ -1,0 +1,232 @@
+<div class="settings-page">
+  <div class="settings-page-header">
+    <h2>Edit profile</h2>
+    <p>Manage your profile information.</p>
+  </div>
+
+  <form
+    action="/accounts/edit"
+    method="POST"
+    enctype="multipart/form-data"
+    class="edit-profile-form"
+  >
+    <!-- Profile Picture -->
+    <div class="profile-picture-section">
+      <div class="profile-picture-preview">
+        <img
+          src="<%= user.profilePicture || '/images/defaultUserIcon.png' %>"
+          alt="Profile picture"
+          id="profile-picture-preview"
+        />
+      </div>
+
+      <div class="profile-picture-info">
+        <h3><%= user.username %></h3>
+        <p>Change your profile photo</p>
+
+        <div style="display: flex; align-items: center; gap: 5px">
+          <label for="profilePicture" class="change-photo-btn">
+            Change photo
+          </label>
+          <input
+            type="file"
+            name="profilePicture"
+            id="profilePicture"
+            accept="image/*"
+            hidden
+          />
+          <button
+            type="button"
+            class="delete_profilepicture"
+            data-username="<%= currentUser.username %>"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="cursor: pointer; color: red"
+            >
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6l-1 14H6L5 6" />
+              <path d="M10 11v5" />
+              <path d="M14 11v5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Website -->
+    <div class="form-group">
+      <label for="website">Website</label>
+      <input
+        type="url"
+        id="website"
+        name="website"
+        value="<%= user.website || '' %>"
+        maxlength="50"
+        placeholder="Your website ..."
+      />
+    </div>
+    <!-- Name -->
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        value="<%= user.name || '' %>"
+        maxlength="50"
+        placeholder="Your name"
+      />
+    </div>
+
+    <!-- Username -->
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        value="<%= user.username || '' %>"
+        maxlength="30"
+        placeholder="Username"
+        required
+      />
+    </div>
+
+    <!-- Biography -->
+    <div class="form-group">
+      <label for="biography">Biography</label>
+      <textarea
+        id="biography"
+        name="biography"
+        rows="4"
+        maxlength="150"
+        placeholder="Write something about yourself..."
+      >
+<%= user.biography || '' %></textarea
+      >
+
+      <div class="textarea-footer">
+        <span id="bio-counter">0 / 150</span>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-actions">
+      <button type="submit" class="save-changes-btn">Save changes</button>
+    </div>
+  </form>
+</div>
+<script>
+  const pictureInput = document.getElementById("profilePicture");
+  const picturePreview = document.getElementById("profile-picture-preview");
+
+  let currentPreviewUrl = null;
+
+  if (pictureInput && picturePreview) {
+    pictureInput.addEventListener("change", function () {
+      const file = this.files?.[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        this.value = "";
+        return;
+      }
+
+      if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+      }
+
+      currentPreviewUrl = URL.createObjectURL(file);
+      picturePreview.src = currentPreviewUrl;
+    });
+  }
+
+  const bioInput = document.getElementById("biography");
+  const bioCounter = document.getElementById("bio-counter");
+
+  if (bioInput && bioCounter) {
+    function updateBioCounter() {
+      const length = bioInput.value.length;
+      bioCounter.textContent = `${length} / 150`;
+    }
+
+    bioInput.addEventListener("input", updateBioCounter);
+    updateBioCounter();
+  }
+</script>
+<script>
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".delete_profilepicture");
+
+    if (!button) return;
+
+    const result = await Swal.fire({
+      title: "Delete profile picture?",
+      text: "Your profile picture will be replaced with the default image.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, delete it",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#d33",
+    });
+
+    if (!result.isConfirmed) return;
+
+    button.disabled = true;
+
+    try {
+      const username = button.dataset.username;
+
+      const response = await fetch(
+        `/${encodeURIComponent(username)}/profile-picture`,
+        {
+          method: "DELETE",
+          headers: {
+            Accept: "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+          },
+        },
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to delete profile picture.");
+      }
+
+      const profileImage = document.getElementById("profile-picture");
+
+      if (profileImage) {
+        profileImage.src = data.profilePicture;
+      }
+
+      await Swal.fire({
+        icon: "success",
+        title: "Deleted!",
+        text: "Your profile picture has been reset.",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    } catch (error) {
+      console.error(error);
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: error.message,
+      });
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

@@ -1,0 +1,1176 @@
+/* ========================================
+   DESKTOP SIDEBAR / MOBILE SIDEBAR
+======================================== */
+
+/* Desktop sidebar */
+#sidebar {
+  display: block;
+}
+
+#mobile_sidebar {
+  display: none;
+}
+
+/* ========================================
+   STORIES
+======================================== */
+
+#stories {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  height: 92px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#stories::-webkit-scrollbar {
+  display: none;
+}
+
+.story-card,
+.mobile-story-card {
+  width: 70px;
+  height: 90px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.mobile-story-card {
+  display: none;
+}
+.story-image-card {
+  display: block;
+  width: 72px;
+  height: 72px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    45deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5
+  );
+}
+
+.story-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 3px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.story-content,
+.gradient-bg {
+  display: none;
+}
+
+.story-username {
+  position: static;
+  width: 76px;
+  margin-top: 5px;
+  font-family: "Poppins-Medium";
+  font-size: 11px;
+  color: #1c1c1c;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================================
+   POSTS / FEED
+======================================== */
+
+.twitter-name {
+  color: #1c1c1c;
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+}
+
+#tweet-card {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  margin: 24px 0 0;
+  border-radius: 25px;
+  background: white;
+}
+
+.tweet-input {
+  padding: 0 52px;
+}
+
+#tweet-button {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: max-content;
+  height: 80%;
+  padding: 4px 26px;
+  border-radius: 25px;
+  color: white;
+  background: #6d28d9;
+  transition: all 200ms ease;
+}
+
+#tweet-button:hover {
+  background: #8c50ed;
+}
+
+#feeds {
+  width: 100%;
+  max-width: 600px;
+  margin: 16px auto;
+}
+.verified-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 3px;
+  color: #fff;
+  background: #27ae60;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.feed-card {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px auto;
+  padding: 12px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.tweet-time {
+  font-size: 10px;
+  color: gray;
+}
+
+.tweet-body {
+  width: 100%;
+  height: 420px;
+  flex-shrink: 0;
+  margin: 12px 0 4px;
+}
+.tweet-body > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tweet-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.tweet-video {
+  width: 100%;
+  height: 100%;
+}
+.likedBy {
+  position: absolute;
+  width: 23px;
+  border: 2px solid white;
+  border-radius: 50%;
+  height: 23px;
+}
+
+.liked-by-wrapper {
+  width: fit-content;
+  height: 28px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+  #sidebar {
+    min-width: 240px;
+  }
+  .mobile-story-card {
+    display: flex;
+  }
+  #mobile_sidebar {
+    display: none !important;
+  }
+
+  #content {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  main.container {
+    gap: 16px;
+  }
+
+  .feed-card {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
+
+@media screen and (max-width: 768px) {
+  /* General page layout */
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding-bottom: 85px !important;
+  }
+
+  main.container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  #content {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ========================================
+     DESKTOP SIDEBAR HIDDEN
+  ======================================== */
+
+  #sidebar {
+    display: none !important;
+  }
+
+  /* ========================================
+     MOBILE SIDEBAR
+  ======================================== */
+
+  #mobile_sidebar {
+    display: block !important;
+
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: 100% !important;
+    height: 64px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #fff !important;
+
+    z-index: 99999 !important;
+
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Navigation links */
+
+  #mobile_sidebar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    gap: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: #333;
+  }
+
+  #mobile_sidebar .nav-link:hover {
+    background: #f9fafb !important;
+  }
+
+  /* Hide navigation text */
+
+  #mobile_sidebar .nav-link > div:last-child,
+  #mobile_sidebar .nav-link span {
+    display: none !important;
+  }
+
+  /* Center icons */
+
+  #mobile_sidebar .flex-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #mobile_sidebar svg {
+    display: block;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* Active navigation */
+
+  #mobile_sidebar .active-tab {
+    color: #6d28d9 !important;
+    background: transparent !important;
+  }
+
+  #mobile_sidebar .active-tab::before {
+    display: none !important;
+  }
+
+  /* Message badge */
+
+  #mobile_sidebar .messages-count,
+  #mobile_sidebar .notification-count {
+    position: absolute;
+    top: -7px;
+    right: -8px;
+    font-size: 9px;
+  }
+
+  /* ========================================
+     STORIES
+  ======================================== */
+
+  .stories-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #stories {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    width: 100%;
+    padding: 15px;
+    height: 105px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  #stories > article {
+    flex: 0 0 calc((100% - 80px) / 6);
+    min-width: 0;
+  }
+
+  .stories-nav {
+    position: absolute;
+    top: 35%;
+    transform: translateY(-50%);
+    z-index: 10;
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+  }
+
+  .stories-nav.prev {
+    left: 5px;
+  }
+
+  .stories-nav.next {
+    right: 5px;
+  }
+
+  .stories-nav:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #stories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-item {
+    flex: 0 0 calc((100% - 80px) / 6);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .stories-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .stories-nav.prev {
+    left: 5px;
+  }
+
+  .stories-nav.next {
+    right: 5px;
+  }
+
+  .stories-nav:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #stories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-image-card {
+    width: 64px;
+    height: 64px;
+  }
+
+  .story-username {
+    width: 70px;
+    margin-top: 5px;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ========================================
+     FEED
+  ======================================== */
+
+  #feeds {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .feed-card {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Post header */
+
+  .feed-card > header {
+    padding: 0 12px;
+  }
+
+  .feed-card header img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+  }
+
+  .twitter-name {
+    font-size: 13px;
+  }
+
+  .tweet-time {
+    font-size: 10px;
+  }
+
+  /* Post body */
+
+  .tweet-body {
+    height: 380px;
+  }
+
+  .tweet-body > a {
+    display: block;
+    width: 100%;
+  }
+
+  .tweet-image {
+    object-fit: contain !important;
+  }
+
+  /* Post footer */
+
+  .feed-card > footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .feed-card > footer svg {
+    width: 25px;
+    height: 25px;
+    color: black;
+  }
+
+  .feed-card > footer .text-sm {
+    font-size: 12px;
+  }
+
+  .likedBy {
+    width: 22px;
+  }
+
+  .feed-card > footer p {
+    overflow-wrap: anywhere;
+  }
+
+  /* Post options */
+
+  .post-options {
+    position: relative;
+  }
+
+  .post-dropdown {
+    right: 0;
+    left: auto;
+  }
+
+  /* ========================================
+     NOTIFICATIONS PANEL
+  ======================================== */
+
+  .notifications-panel {
+    position: fixed !important;
+
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: min(100%, 390px) !important;
+    max-width: 390px !important;
+    height: 100dvh !important;
+
+    z-index: 100000 !important;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media screen and (max-width: 380px) {
+  #mobile_sidebar {
+    height: 60px !important;
+  }
+
+  #mobile_sidebar svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .story-card {
+    width: 64px;
+  }
+
+  .story-image-card {
+    width: 58px;
+    height: 58px;
+  }
+
+  .story-username {
+    width: 64px;
+    font-size: 9px;
+  }
+}
+
+/* ==================== SIDEBAR DISPLAY ==================== */
+
+/* Desktop */
+#sidebar {
+  display: block;
+}
+
+#mobile_sidebar {
+  display: none;
+}
+
+/* ==================== MOBILE NAVIGATION ==================== */
+
+@media (max-width: 768px) {
+  #sidebar {
+    display: none !important;
+  }
+
+  #mobile_sidebar {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 999;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06);
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+  }
+
+  #mobile-sidebar-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 2px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #6b7280;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link svg {
+    width: 23px;
+    height: 23px;
+    display: block;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link span {
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link.active-tab {
+    color: #4f46e5;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link.active-tab svg {
+    color: #4f46e5;
+  }
+
+  #mobile-sidebar-links .mobile-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #mobile-sidebar-links .messages-count {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 9px;
+  }
+
+  #mobile-sidebar-links .mobile-profile-image {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* Prevent page content from hiding behind bottom navigation */
+  body {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  #mobile-sidebar-links .mobile-nav-link span {
+    font-size: 9px;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* ==================== DESKTOP ONLY ==================== */
+
+@media (min-width: 769px) {
+  #mobile_sidebar {
+    display: none !important;
+  }
+
+  #sidebar {
+    display: block !important;
+  }
+}
+.empty-feed {
+  width: 100%;
+  max-width: 550px;
+  padding: 45px 30px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+}
+
+.empty-feed-icon {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #6366f1;
+  font-size: 35px;
+}
+
+.empty-feed h2 {
+  color: #1e293b;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.empty-feed p {
+  max-width: 400px;
+  margin: 0 auto 25px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.discover-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 25px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.discover-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+  color: #fff;
+}
+
+.empty-feed-hint {
+  display: block;
+  margin-top: 22px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 576px) {
+  .empty-feed {
+    margin: 30px auto;
+    padding: 35px 20px;
+  }
+
+  .empty-feed h2 {
+    font-size: 21px;
+  }
+}
+
+/* Share Modal */
+
+.share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-modal.active {
+  display: flex;
+}
+
+.share-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.share-modal-content {
+  position: relative;
+  width: 420px;
+  max-width: calc(100% - 30px);
+  max-height: 85vh;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.share-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.share-modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#close-share-modal {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #333;
+}
+
+.share-search-wrapper {
+  padding: 15px;
+}
+
+#share-user-search {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: #f2f2f2;
+  font-size: 14px;
+}
+
+.share-users-container {
+  min-height: 180px;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 10px 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+  gap: 20px 10px;
+}
+
+.share-user-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.share-user-avatar-wrapper {
+  position: relative;
+  width: 62px;
+  height: 62px;
+}
+
+.share-user-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.share-user-item.selected .share-user-avatar {
+  border-color: #36d67e;
+}
+
+.share-user-check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #36d67e;
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border: 2px solid #fff;
+}
+
+.share-user-item.selected .share-user-check {
+  display: flex;
+}
+
+.share-user-username {
+  font-size: 12px;
+  color: #333;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+  padding: 45px 10px;
+}
+
+.share-modal-footer {
+  padding: 14px 16px;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#selected-users-count {
+  font-size: 13px;
+  color: #777;
+}
+
+#send-shared-post {
+  border: none;
+  width: auto !important;
+  border-radius: 8px;
+  background: #36d67e;
+  color: #fff;
+  padding: 9px 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#send-shared-post:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .share-modal-content {
+    width: 100%;
+    max-width: calc(100% - 20px);
+  }
+
+  .share-users-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.swal2-actions button {
+  width: auto;
+}
+/* liked by modal  */
+/* Likes Modal */
+
+.likes-swal-popup {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.likes-swal-popup .swal2-title {
+  font-size: 17px;
+  font-weight: 600;
+  padding: 18px 0 12px;
+}
+
+.likes-swal-content {
+  width: 100% !important;
+  max-height: 400px;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 8px 20px 15px !important;
+  box-sizing: border-box;
+}
+
+/* User Item */
+
+.like-user-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+/* Profile Link */
+
+.like-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+/* Profile Image */
+
+.like-user-profile img {
+  display: block;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* User Info */
+
+.like-user-info {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.like-user-info p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.like-user-info .username {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.like-user-info .name {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Follow Button */
+
+.like-follow-button {
+  flex-shrink: 0;
+  min-width: 95px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0095f6;
+  color: #fff;
+}
+
+.like-follow-button[data-followed="true"] {
+  background: #efefef;
+  color: #262626;
+}
+
+.like-follow-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Loading / Empty / Error */
+
+.likes-loading,
+.likes-error,
+.likes-empty {
+  text-align: center;
+  padding: 30px 10px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* Scrollbar */
+
+.likes-swal-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.likes-swal-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+.like-follow-button {
+  width: auto !important;
+}

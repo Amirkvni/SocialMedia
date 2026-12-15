@@ -1,0 +1,7 @@
+<aside
+  id="notifications-panel"
+  class="notifications-panel <%= isNotificationsPage ? 'notifications-page-panel' : '' %>"
+  aria-hidden="<%= isNotificationsPage ? 'false' : 'true' %>"
+>
+  <%- include("./notifications-content") %>
+</aside>

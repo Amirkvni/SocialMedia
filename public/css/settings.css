@@ -1,0 +1,588 @@
+/* ==============================
+   Settings Layout
+============================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel-bg);
+}
+
+/* ==============================
+   Settings Sidebar
+============================== */
+.narrow-sidebar {
+  display: flex;
+  flex-direction: column;
+  row-gap: 40px;
+  justify-content: center;
+  padding: 0 20px;
+}
+.narrow-sidebar a {
+  color: black;
+}
+.settings-sidebar {
+  width: 260px;
+  min-width: 260px;
+  padding: 10px 0;
+  border-right: 1px solid #262626;
+}
+
+.settings-sidebar-header {
+  padding: 0 20px 25px;
+}
+
+.settings-sidebar-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 7px;
+}
+
+.settings-sidebar-header p {
+  font-size: 12px;
+  color: #888;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 12px;
+  border-radius: 9px;
+  color: #a8a8a8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.settings-nav-item svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+
+.settings-nav-item:hover {
+  background: #1d1d1d;
+  color: #fff;
+}
+
+.settings-nav-item.active {
+  background: #242424;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Logout */
+
+.settings-logout-form {
+  width: 100%;
+  margin: 0;
+
+  display: none;
+}
+
+.settings-logout-form button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.settings-nav-item.logout-item {
+  color: #e05252;
+}
+
+.settings-nav-item.logout-item:hover {
+  background: #2a1c1c;
+  color: #ff6666;
+}
+
+/* ==============================
+   Settings Content
+============================== */
+
+.settings-content {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 15px;
+}
+
+.settings-page {
+  width: 100%;
+  max-width: 650px;
+  padding: 10px 25px 40px;
+}
+
+/* ==============================
+   Settings Page Header
+============================== */
+
+.settings-page-header {
+  margin-bottom: 35px;
+}
+
+.settings-page-header h2 {
+  font-size: 23px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.settings-page-header p {
+  color: #888;
+  font-size: 14px;
+}
+
+/* ==============================
+   Profile Picture
+============================== */
+
+.profile-picture-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #f8f8f8;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.profile-picture-preview {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+}
+
+.profile-picture-preview img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-picture-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-picture-info h3 {
+  font-size: 15px;
+  color: #100f0f;
+  font-weight: 600;
+}
+
+.profile-picture-info p {
+  font-size: 13px;
+  color: #888;
+}
+
+.change-photo-btn {
+  color: #2878e5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+}
+
+/* ==============================
+   Form Groups
+============================== */
+
+.edit-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+  color: #222;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #777;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-group small {
+  color: #999;
+  font-size: 12px;
+}
+
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#bio-counter {
+  font-size: 12px;
+  color: #999;
+}
+
+/* ==============================
+   Submit Button
+============================== */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+.save-changes-btn {
+  background: #262626;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-changes-btn:hover {
+  background: #444;
+}
+
+/* ==============================
+   Privacy Sections
+============================== */
+
+.privacy-section {
+  padding: 10px 0;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.privacy-section:first-of-type {
+  padding-top: 10px;
+}
+
+.privacy-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.privacy-section-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 7px;
+}
+
+.privacy-section-header p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #888;
+  max-width: 450px;
+}
+
+/* ==============================
+   Privacy Status
+============================== */
+
+.privacy-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-indicator.private {
+  background: #e5a333;
+}
+
+.status-indicator.public {
+  background: #24ad70;
+}
+
+/* ==============================
+   Toggle Switch
+============================== */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #ccc;
+  border-radius: 30px;
+  transition: 0.25s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+
+.switch input:checked + .slider {
+  background: #262626;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(21px);
+}
+
+/* ==============================
+   Privacy Forms
+============================== */
+
+.privacy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+}
+
+.privacy-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.privacy-form .form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.privacy-form .form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.privacy-form .form-group input:focus {
+  border-color: #777;
+}
+
+.privacy-form .save-changes-btn {
+  align-self: flex-start;
+}
+.mobile-edit-link {
+  display: none;
+}
+
+/* ==============================
+   Responsive Settings
+============================== */
+
+/* Mobile Settings Menu */
+@media screen and (max-width: 700px) {
+  .narrow-sidebar {
+    display: none;
+  }
+  .settings-layout {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    min-height: auto;
+  }
+  .mobile-edit-link {
+    display: flex;
+  }
+  .desktop-edit-link {
+    display: none;
+  }
+  .settings-layout .settings-sidebar {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    padding: 10px 0;
+  }
+
+  .settings-layout .settings-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+  }
+
+  .settings-layout .settings-content {
+    display: none;
+  }
+
+  .settings-layout .settings-nav-item {
+    width: 100%;
+  }
+}
+
+/* ==============================
+   Mobile Edit Profile
+============================== */
+
+.settings-mobile-page {
+  display: none;
+}
+.mobile-privacy-link {
+  display: none;
+}
+@media screen and (max-width: 700px) {
+  .settings-mobile-page {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px 15px 40px;
+    box-sizing: border-box;
+  }
+  .desktop-privacy-link {
+    display: none;
+  }
+  .mobile-privacy-link {
+    display: flex;
+  }
+  .settings-nav {
+    border: 1px solid rgb(175, 174, 174);
+    border-radius: 10px;
+  }
+  .settings-sidebar-header {
+    padding: 0 20px 5px;
+  }
+  .settings-page {
+    width: auto;
+  }
+  .settings-mobile-page .settings-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 0 30px;
+    box-sizing: border-box;
+  }
+
+  .settings-mobile-page .settings-page-header {
+    margin-bottom: 25px;
+  }
+
+  .settings-mobile-page .profile-picture-section {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .settings-mobile-page .profile-picture-preview {
+    width: 65px;
+    height: 65px;
+  }
+
+  .settings-mobile-page .form-actions {
+    justify-content: stretch;
+  }
+
+  .settings-mobile-page .save-changes-btn {
+    width: 100%;
+  }
+
+  .settings-mobile-page .privacy-form {
+    max-width: 100%;
+  }
+  .settings-logout-form {
+    display: block;
+  }
+}
+
+/* Back Button */
+
+.back-to-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #262626;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.back-to-settings:hover {
+  color: #777;
+}
+#update-email-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.delete_profilepicture {
+  border: none;
+  background: none;
+}

@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages</title>  
+  <link rel="stylesheet" href="/css/direct.css" />
+  <link rel="stylesheet" href="/css/mobileSidebar.css" />
+
+</head>
+
+<body>
+  <%- include("../partials/mobile-sidebar",{ activePage: "direct" }) %>
+
+  <div class="inbox-layout">
+
+    <main class="inbox-page <%= (selectedConversation || newChatUser) ? 'chat-open' : '' %>">
+      <!-- Conversations sidebar -->
+      <%- include("../partials/direct-panel",{}) %>
+
+
+      <!-- Chat panel -->
+      <section class="chat-panel">
+
+        <% if (selectedConversation || newChatUser) { %>
+
+          <% const chatUser = selectedConversation
+            ? selectedConversation.otherUser
+            : newChatUser; %>
+
+          <!-- Chat Header -->
+          <header class="chat-header">
+            <a href="/direct/inbox" class="back-to-inbox" aria-label="Back to conversations">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </a>
+            <div class="chat-header-user">
+              <a href="/<%= chatUser.username%>"
+              >
+              <img
+                src="<%= chatUser.profilePicture || '/images/defaultUserIcon.png' %>"
+                alt="<%= chatUser.username %>"
+              />
+              </a>
+
+              <div>
+                <h2>
+                  <%= chatUser.name || chatUser.username %>
+                  <% if (chatUser.isVerified) { %>
+                    <span class="verified-mark">✓</span>
+                  <% } %>
+                </h2>
+                <a href="/<%= chatUser.username %>">@<%= chatUser.username %></a>
+              </div>
+            </div>
+
+            
+          </header>
+
+          <!-- Messages -->
+          <div class="chat-messages" id="chat-messages">
+
+            <% if (!messages || messages.length === 0) { %>
+
+              <div class="chat-empty-state">
+                <p>This is the beginning of your conversation.</p>
+                <span>Send a message to say hello!</span>
+              </div>
+
+            <% } else { %>
+
+              <% messages.forEach((message) => { %>
+
+                <%
+                  const senderID = message.sender._id
+                    ? message.sender._id.toString()
+                    : message.sender.toString();
+
+                  const isSent = senderID === user._id.toString();
+                %>
+
+                <div class="message-row <%= isSent ? 'sent' : 'received' %>">
+
+                  <% if (!isSent) { %>
+                    <a href="/<%= chatUser.username %>">
+                    <img
+                      class="message-avatar"
+                      src="<%= chatUser.profilePicture || '/images/defaultUserIcon.png' %>"
+                      alt=""
+                    />
+                    </a>
+                  <% } %>
+
+                  <div class="message-bubble">
+
+  <% if (message.type === "post" && message.sharedPost) { %>
+
+    <% const sharedPost = message.sharedPost; %>
+
+    
+<a
+  href="/posts/<%= sharedPost._id %>"
+  class="shared-post-card"
+>
+  <div class="shared-post-header">
+    <img
+      src="<%= sharedPost.user?.profilePicture || '/images/defaultUserIcon.png' %>"
+      alt=""
+    />
+
+    <span>
+      @<%= sharedPost.user?.username || "user" %>
+    </span>
+  </div>
+
+  <% if (sharedPost.media.type === "video") { %>
+    <video
+      class="shared-post-image"
+      preload="metadata"
+    >
+      <source src="<%= sharedPost.media.path %>" />
+    </video>
+  <% } else { %>
+    <img
+      class="shared-post-image"
+      src="<%= sharedPost.media.path %>"
+      alt="Shared post"
+    />
+  <% } %>
+
+  <p class="shared-post-caption">
+    <%= sharedPost.description %>
+  </p>
+</a>
+
+
+  <% } else { %>
+
+    <p><%= message.text %></p>
+
+  <% } %>
+
+  <time>
+    <%= new Date(message.createdAt).toLocaleTimeString("en", {
+      hour: "2-digit",
+      minute: "2-digit"
+    }) %>
+  </time>
+
+</div>
+
+                </div>
+
+              <% }) %>
+
+            <% } %>
+
+          </div>
+
+          <!-- Message Composer -->
+          <form
+  id="message-form"
+  class="message-composer"
+  action="<%= selectedConversation
+    ? `/direct/${selectedConversation.conversationID}/messages`
+    : `/direct/start/${encodeURIComponent(newChatUser.username)}/send` %>"
+  method="POST"
+>
+  <input
+    type="text"
+    name="text"
+    id="message-input"
+    placeholder="Message..."
+    maxlength="5000"
+    autocomplete="off"
+    required
+  />
+
+  <button type="submit" aria-label="Send message">
+    <span>Send</span>
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+    >
+      <path d="m22 2-7 20-4-9-9-4Z" stroke-linejoin="round" />
+      <path d="M22 2 11 13" stroke-linecap="round" />
+    </svg>
+  </button>
+</form>
+
+        <% } else { %>
+
+          <!-- Empty Inbox -->
+          <div class="welcome-messages">
+            <div class="welcome-icon">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <rect x="10" y="15" width="44" height="34" rx="11" />
+                <path d="M20 28h24M20 36h15" stroke-linecap="round" />
+                <path d="m20 49-3 7 12-7" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <h2>Your messages</h2>
+            <p>Send a message to start a chat.</p>
+          </div>
+
+        <% } %>
+
+      </section>
+    </main>
+  </div>
+
+  <% if (selectedConversation) { %>
+
+<script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    const conversationID = <%- JSON.stringify(selectedConversation.conversationID) %>;
+    const currentUserID = <%- JSON.stringify(user._id.toString()) %>;
+
+    const messageForm = document.getElementById("message-form");
+    const messageInput = document.getElementById("message-input");
+    const chatMessages = document.getElementById("chat-messages");
+
+    // اسکرول به آخرین پیام
+    function scrollToBottom() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // ورود به اتاق مکالمه
+    socket.on("connect", () => {
+      socket.emit("conversation:join", conversationID, (response) => {
+        if (!response?.success) {
+          console.error(response?.message || "Could not join conversation");
+        } else {
+          scrollToBottom();
+        }
+      });
+    });
+
+    // ساخت عنصر پیام
+    function appendMessage(message) {
+      const senderID = message.sender._id.toString();
+      const isSent = senderID === currentUserID;
+
+      // حذف پیام خالی اولیه
+      const emptyState = chatMessages.querySelector(".chat-empty-state");
+      if (emptyState) emptyState.remove();
+
+      const messageRow = document.createElement("div");
+      messageRow.className = `message-row ${isSent ? "sent" : "received"}`;
+
+      if (!isSent) {
+        const avatar = document.createElement("img");
+        avatar.className = "message-avatar";
+        avatar.src = message.sender.profilePicture || "/images/defaultUserIcon.png";
+        avatar.alt = "";
+        messageRow.appendChild(avatar);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "message-bubble";
+
+
+if (message.type === "post" && message.sharedPost) {
+  const post = message.sharedPost;
+
+  const postCard = document.createElement("a");
+  postCard.className = "shared-post-card";
+  postCard.href = `/posts/${post._id}`;
+
+  const postHeader = document.createElement("div");
+  postHeader.className = "shared-post-header";
+
+  const postAuthor = document.createElement("span");
+  postAuthor.textContent = `@${post.user?.username || "user"}`;
+
+  postHeader.appendChild(postAuthor);
+  postCard.appendChild(postHeader);
+
+  if (post.image) {
+    const postImage = document.createElement("img");
+    postImage.className = "shared-post-image";
+    postImage.src = post.image;
+    postImage.alt = "Shared post";
+    postCard.appendChild(postImage);
+  }
+
+  if (post.caption) {
+    const caption = document.createElement("p");
+    caption.className = "shared-post-caption";
+    caption.textContent = post.caption;
+    postCard.appendChild(caption);
+  }
+
+  const viewPost = document.createElement("span");
+  viewPost.className = "shared-post-link";
+  viewPost.textContent = "View post";
+
+  postCard.appendChild(viewPost);
+  bubble.appendChild(postCard);
+
+} else {
+  const text = document.createElement("p");
+  text.textContent = message.text;
+  bubble.appendChild(text);
+}
+      const time = document.createElement("time");
+      time.textContent = new Date(message.createdAt).toLocaleTimeString("en", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+
+      bubble.appendChild(time);
+      messageRow.appendChild(bubble);
+
+      chatMessages.appendChild(messageRow);
+
+      scrollToBottom();
+    }
+
+    // دریافت پیام جدید
+    socket.on("message:new", (message) => {
+      appendMessage(message);
+    });
+
+    // ارسال پیام بدون Refresh
+    messageForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const text = messageInput.value.trim();
+
+      if (!text || !socket.connected) return;
+
+      messageInput.disabled = true;
+
+      socket.emit(
+        "message:send",
+        {
+          conversationID,
+          text,
+        },
+        (response) => {
+          messageInput.disabled = false;
+
+          if (response?.success) {
+            messageInput.value = "";
+            messageInput.focus();
+          } else {
+            alert(response?.message || "Message could not be sent.");
+          }
+        }
+      );
+    });
+
+  </script>
+
+<% } %>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  document.addEventListener("click", (e) => {
+  const moreButton = e.target.closest(".conversation-more-button");
+
+  if (moreButton) {
+    const wrapper = moreButton.closest(".conversation-options");
+    const dropdown = wrapper.querySelector(".conversation-dropdown");
+    const isOpen = !dropdown.hidden;
+
+    // Close other dropdowns
+    document.querySelectorAll(".conversation-dropdown").forEach((menu) => {
+      menu.hidden = true;
+    });
+
+    document.querySelectorAll(".conversation-more-button").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
+
+    // Toggle selected dropdown
+    if (!isOpen) {
+      dropdown.hidden = false;
+      moreButton.setAttribute("aria-expanded", "true");
+    }
+
+    return;
+  }
+
+  // Close when clicking outside
+  if (!e.target.closest(".conversation-options")) {
+    document.querySelectorAll(".conversation-dropdown").forEach((menu) => {
+      menu.hidden = true;
+    });
+
+    document.querySelectorAll(".conversation-more-button").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".conversation-dropdown").forEach((menu) => {
+      menu.hidden = true;
+    });
+
+    document.querySelectorAll(".conversation-more-button").forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
+  }
+});
+document.addEventListener("click", async (e) => {
+  const deleteButton = e.target.closest(".delete-conversation");
+
+  if (!deleteButton) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const conversationId = deleteButton.dataset.conversationId;
+
+  const result = await Swal.fire({
+    title: "Delete conversation?",
+    text: "This will permanently delete the conversation and all its messages for both participants.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Delete",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#ed4956",
+    cancelButtonColor: "#6c757d",
+    reverseButtons: true,
+  });
+
+  if (!result.isConfirmed) return;
+
+  try {
+    deleteButton.disabled = true;
+
+    const response = await fetch(
+      `/direct/conversations/${encodeURIComponent(conversationId)}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Failed to delete conversation.");
+    }
+
+    // Remove conversation from DOM
+    const conversationWrapper = deleteButton.closest(".conversation-wrapper");
+
+    if (conversationWrapper) {
+      conversationWrapper.remove();
+    }
+
+    // If the deleted conversation is currently open
+    const isSelected = document.querySelector(
+      ".conversation-wrapper.active"
+    ) === conversationWrapper;
+
+    if (isSelected) {
+      window.location.href = "/direct/inbox";
+      return;
+    }
+
+    await Swal.fire({
+      title: "Deleted!",
+      text: "Conversation deleted successfully.",
+      icon: "success",
+      timer: 1500,
+      showConfirmButton: false,
+    });
+
+  } catch (error) {
+    console.error("Delete Conversation Error:", error);
+
+    Swal.fire({
+      title: "Error!",
+      text: error.message || "Something went wrong.",
+      icon: "error",
+      confirmButtonText: "OK",
+    });
+
+    deleteButton.disabled = false;
+  }
+});
+</script>
+<script>
+  document.addEventListener("click", (e) => {
+  const newMessageButton = e.target.closest(".new-message-button");
+
+  if (!newMessageButton) return;
+
+  openNewMessageModal();
+});
+
+async function openNewMessageModal() {
+  let selectedUser = null;
+  let searchTimeout = null;
+  let currentRequest = null;
+
+  const result = await Swal.fire({
+    title: "New message",
+    html: `
+      <div class="new-message-modal">
+
+        <input
+          type="text"
+          id="user-search-input"
+          class="user-search-input"
+          placeholder="Search users..."
+          autocomplete="off"
+        />
+
+        <div id="user-search-results" class="user-search-results">
+          <p class="search-message">Loading users...</p>
+        </div>
+
+        <button
+          type="button"
+          id="start-chat-button"
+          class="start-chat-button"
+          disabled
+        >
+          Chat
+        </button>
+
+      </div>
+    `,
+    showConfirmButton: false,
+    showCloseButton: true,
+    width: "420px",
+    customClass: {
+      popup: "new-message-swal",
+      htmlContainer: "new-message-swal-content",
+    },
+    didOpen: () => {
+      const searchInput = document.getElementById("user-search-input");
+      const resultsContainer = document.getElementById("user-search-results");
+      const chatButton = document.getElementById("start-chat-button");
+
+      async function searchUsers(query = "") {
+        if (currentRequest) {
+          currentRequest.abort();
+        }
+
+        currentRequest = new AbortController();
+
+        resultsContainer.innerHTML = `
+          <p class="search-message">Searching...</p>
+        `;
+
+        try {
+          const response = await fetch(
+            `/direct/search-users?q=${encodeURIComponent(query)}`,
+            {
+              signal: currentRequest.signal,
+            }
+          );
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Failed to search users.");
+          }
+
+          resultsContainer.innerHTML = "";
+
+          if (!data.users.length) {
+            resultsContainer.innerHTML = `
+              <p class="search-message">No users found.</p>
+            `;
+            return;
+          }
+
+          data.users.forEach((user) => {
+            const userItem = document.createElement("button");
+            userItem.type = "button";
+            userItem.className = "search-user-item";
+
+            userItem.innerHTML = `
+              <img class="search-user-avatar" alt="" />
+
+              <div class="search-user-info">
+                <span class="search-user-username"></span>
+                <span class="search-user-name"></span>
+              </div>
+
+              <span class="search-user-check">
+                <i class="fa-solid fa-check"></i>
+              </span>
+            `;
+
+            const avatar = userItem.querySelector(".search-user-avatar");
+            const username = userItem.querySelector(".search-user-username");
+            const name = userItem.querySelector(".search-user-name");
+
+            avatar.src = user.profilePicture || "/images/defaultUserIcon.png";
+            avatar.alt = user.username;
+            username.textContent = user.username;
+            name.textContent = user.name || "";
+
+            if (user.isVerified) {
+              const verified = document.createElement("span");
+              verified.className = "search-user-verified";
+              verified.textContent = "✓";
+              username.appendChild(verified);
+            }
+
+            userItem.addEventListener("click", () => {
+              selectedUser = user;
+
+              resultsContainer
+                .querySelectorAll(".search-user-item")
+                .forEach((item) => item.classList.remove("selected"));
+
+              userItem.classList.add("selected");
+              chatButton.disabled = false;
+            });
+
+            resultsContainer.appendChild(userItem);
+          });
+
+        } catch (error) {
+          if (error.name === "AbortError") return;
+
+          console.error(error);
+
+          resultsContainer.innerHTML = `
+            <p class="search-message">Something went wrong.</p>
+          `;
+        }
+      }
+
+      searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimeout);
+
+        selectedUser = null;
+        chatButton.disabled = true;
+
+        searchTimeout = setTimeout(() => {
+          searchUsers(searchInput.value.trim());
+        }, 300);
+      });
+
+      chatButton.addEventListener("click", () => {
+
+        if (!selectedUser) return;
+        const username = encodeURIComponent(selectedUser.username);
+
+        const destination = selectedUser.conversationID
+          ? `/direct/${encodeURIComponent(selectedUser.conversationID)}`
+          : `/direct/start/${username}`;
+        console.log("Selected user:", selectedUser);
+        console.log("Destination:", destination);
+        window.location.assign(destination);
+      });
+
+      // Show initial users
+      searchUsers();
+    },
+    willClose: () => {
+      clearTimeout(searchTimeout);
+
+      if (currentRequest) {
+        currentRequest.abort();
+      }
+    },
+  });
+}
+</script>
+</body>
+</html>

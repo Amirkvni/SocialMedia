@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Settings</title>
+
+  <link rel="stylesheet" href="/css/settings.css">
+    <link rel="stylesheet" href="/css/mobileSidebar.css" />
+
+</head>
+
+<body>
+  <%- include("../partials/mobile-sidebar", { activePage:"profile" }) %>
+  <div class="settings-layout">
+
+    <%- include('../partials/settings-sidebar', {
+      activePage: 'edit-profile'
+    }) %>
+
+    <main class="settings-content">
+      <%- include('./edit-profile-form') %>
+    </main>
+
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/js/logout.js"></script>
+
+</body>
+</html>

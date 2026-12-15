@@ -1,0 +1,144 @@
+<aside id="mobile_sidebar">
+  <nav id="mobile-sidebar-links" aria-label="Mobile navigation">
+    <!-- Home -->
+    <a
+      class="mobile-nav-link <%= activePage === 'home' ? 'active-tab' : '' %>"
+      href="/home"
+      aria-label="Home"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"
+        />
+      </svg>
+      <span>Home</span>
+    </a>
+
+    <!-- Explore -->
+    <a
+      class="mobile-nav-link <%= activePage === 'explore' ? 'active-tab' : '' %>"
+      href="/explore"
+      aria-label="Explore"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="m21 21-4.35-4.35M11 8v6m-3-3h6"
+        />
+      </svg>
+      <span>Explore</span>
+    </a>
+    <!-- create -->
+    <a
+      class="mobile-nav-link <%= activePage === 'create-post' ? 'active-tab' : '' %>"
+      href="/posts/upload"
+      aria-label="Messages"
+    >
+      <span class="mobile-icon-wrap">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
+      <span>create post</span>
+    </a>
+    <!--  notifications -->
+    <a
+      class="mobile-nav-link <%= activePage === 'notifications' ? 'active-tab' : '' %>"
+      href="/notifications"
+      aria-label="Messages"
+    >
+      <span class="mobile-icon-wrap">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+         <% if (unreadMessagesCount > 0) { %>
+          <span class="messages-count">
+            <%= unreadMessagesCount %>
+              
+          </span>
+            
+        <% } %>
+      </span>
+      <span>Notifications</span>
+    </a>
+    <!-- Messages -->
+    <a
+      class="mobile-nav-link <%= activePage === 'direct' ? 'active-tab' : '' %>"
+      href="/direct/inbox"
+      aria-label="Messages"
+    >
+      <span class="mobile-icon-wrap">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 2L11 13" />
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+        </svg>
+         <% if (unreadMessagesCount > 0) { %>
+          <span class="messages-count">
+            <%= unreadMessagesCount %>
+              
+          </span>
+            
+        <% } %>
+      </span>
+      <span>Messages</span>
+    </a>
+
+    <!-- Profile -->
+    <a
+      class="mobile-nav-link <%= activePage === 'profile' ? 'active-tab' : '' %>"
+      href="/<%= currentUser.username %>"
+      aria-label="Profile"
+    >
+      <img
+        src="<%= currentUser.profilePicture || 'images/defaultUserIcon.png' %>"
+        alt="<%= currentUser.name %>"
+        class="mobile-profile-image"
+      />
+      <span>Profile</span>
+    </a>
+  </nav>
+</aside>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Register</title>
+
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+
+  <body class="auth-page">
+    <section id="auth-container">
+      <form id="auth-form" method="post" action="/register">
+        <header>
+          <h2 class="text-3xl">Get started now 🌌</h2>
+
+          <div class="flex text-sm mt-1 text-gray-800 items-center gap-1">
+            <span>Have an account?</span>
+            <a href="/" class="text-indigo-700 font-Poppins-SemiBold">
+              Login
+            </a>
+          </div>
+        </header>
+
+        <main class="mt-10">
+          <div class="auth-input-card">
+            <label for="register_fullName" class="font-Poppins-Medium">
+              Full name
+            </label>
+
+            <div class="relative flex input-card items-center">
+              <input
+                id="register_fullName"
+                name="name"
+                type="text"
+                class="auth-input"
+                placeholder="Please enter your full name.."
+                required
+              />
+            </div>
+          </div>
+
+          <div class="auth-input-card">
+            <label for="register_username" class="font-Poppins-Medium">
+              Username
+            </label>
+
+            <div class="relative flex input-card items-center">
+              <input
+                id="register_username"
+                name="username"
+                type="text"
+                class="auth-input"
+                placeholder="Please enter your username.."
+                required
+              />
+            </div>
+          </div>
+
+          <div class="auth-input-card">
+            <label for="register_email" class="font-Poppins-Medium">
+              Email address
+            </label>
+
+            <div class="relative flex input-card items-center">
+              <input
+                id="register_email"
+                name="email"
+                type="email"
+                class="auth-input"
+                placeholder="Please enter your email.."
+                required
+              />
+            </div>
+          </div>
+
+          <div class="auth-input-card">
+            <label for="register_password" class="font-Poppins-Medium">
+              Password
+            </label>
+
+            <div class="relative flex input-card items-center">
+              <input
+                id="register_password"
+                name="password"
+                type="password"
+                class="auth-input"
+                placeholder="Please enter your password.."
+                required
+              />
+            </div>
+          </div>
+        </main>
+
+        <footer class="mt-4">
+          <button type="submit" class="bg-indigo-700 text-white rounded-sm">
+            submit
+          </button>
+        </footer>
+      </form>
+    </section>
+
+    <div class="image-bg"></div>
+
+    <script src="/js/sweetalert2.all.min.js"></script>
+
+    <script>
+      const messages = <%- JSON.stringify(
+          locals.messages || {}
+      ).replace(/</g, '\\u003c') %>;
+
+      const errors = messages.error || [];
+      const successes = messages.success || [];
+
+      if (errors.length > 0) {
+          Swal.fire({
+              toast: true,
+              position: "top-end",
+              icon: "error",
+              title: errors[0],
+              showConfirmButton: false,
+              timer: 3000,
+              timerProgressBar: true
+          });
+      }
+
+      else if (successes.length > 0) {
+          Swal.fire({
+              toast: true,
+              position: "top-end",
+              icon: "success",
+              title: successes[0],
+              showConfirmButton: false,
+              timer: 3000,
+              timerProgressBar: true
+          });
+      }
+    </script>
+  </body>
+</html>

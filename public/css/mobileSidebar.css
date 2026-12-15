@@ -1,0 +1,194 @@
+/* =================================
+   SIDEBAR - DEFAULT / DESKTOP
+================================= */
+
+#sidebar {
+  display: block;
+}
+
+#mobile_sidebar {
+  display: none;
+}
+
+/* =================================
+   MOBILE SIDEBAR
+================================= */
+
+@media screen and (max-width: 768px) {
+  /* Hide desktop sidebar */
+
+  #sidebar {
+    display: none !important;
+  }
+
+  /* Bottom navigation container */
+
+  #mobile_sidebar {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    z-index: 99999;
+
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06);
+
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+  }
+
+  /* Navigation layout */
+
+  #mobile-sidebar-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Navigation links */
+
+  #mobile-sidebar-links .mobile-nav-link {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 5px 2px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #6b7280;
+    text-decoration: none;
+
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link:hover {
+    background: #f9fafb;
+  }
+
+  /* Icons */
+
+  #mobile-sidebar-links .mobile-nav-link svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+  }
+
+  /* Navigation text */
+
+  #mobile-sidebar-links .mobile-nav-link span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* Active link */
+
+  #mobile-sidebar-links .mobile-nav-link.active-tab {
+    color: #4f46e5;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link.active-tab svg {
+    color: #4f46e5;
+  }
+
+  /* Icon wrapper */
+
+  #mobile-sidebar-links .mobile-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Messages badge */
+
+  #mobile-sidebar-links .messages-count {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 9px;
+  }
+
+  /* Profile image */
+
+  #mobile-sidebar-links .mobile-profile-image {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  /* Keyboard accessibility */
+
+  #mobile-sidebar-links .mobile-nav-link:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: -2px;
+  }
+
+  /* Prevent page content from hiding behind navigation */
+
+  body {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom));
+  }
+}
+
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media screen and (max-width: 380px) {
+  #mobile-sidebar-links .mobile-nav-link span {
+    font-size: 9px;
+  }
+
+  #mobile-sidebar-links .mobile-nav-link svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* =================================
+   DESKTOP ONLY
+================================= */
+
+@media screen and (min-width: 769px) {
+  #mobile_sidebar {
+    display: none !important;
+  }
+
+  #sidebar {
+    display: block !important;
+  }
+}

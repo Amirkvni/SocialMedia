@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= story.user.username %>'s Story</title>
+  <link rel="stylesheet" href="/css/show-story.css">
+</head>
+
+<body>
+
+  <main
+    class="story-viewer"
+    data-next-url="<%= nextStory
+      ? `/stories/${encodeURIComponent(story.user.username)}/${nextStory._id}`
+      : '/home' %>"
+    data-prev-url="<%= previousStory
+      ? `/stories/${encodeURIComponent(story.user.username)}/${previousStory._id}`
+      : '' %>"
+    data-media-type="<%= story.media.type %>"
+  >
+
+    <!-- Progress bars -->
+    <div class="story-progress">
+      <% userStories.forEach((item, index) => { %>
+        <div class="story-progress-track">
+          <div
+            class="story-progress-bar
+              <%= index < currentIndex ? 'completed' : '' %>
+              <%= index === currentIndex ? 'active' : '' %>"
+          ></div>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- Header -->
+    <header class="story-viewer-header">
+
+      <a
+        href="/<%= encodeURIComponent(story.user.username) %>"
+        class="story-profile-link"
+      >
+        <img
+          src="<%= story.user.profilePicture || '/images/defaultUserIcon.png' %>"
+          alt="<%= story.user.username %>"
+        >
+      </a>
+
+      <div class="story-user-info">
+        <strong><%= story.user.username %></strong>
+        <small><%= shortTime(story.createdAt) %></small>
+      </div>
+
+      
+      <% if (isOwner) { %>
+        <div class="story-options-wrapper">
+
+          <button
+            class="story-options"
+            type="button"
+            id="storyOptionsBtn"
+            aria-label="Story options"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="5" cy="12" r="1"/>
+              <circle cx="12" cy="12" r="1"/>
+              <circle cx="19" cy="12" r="1"/>
+            </svg>
+          </button>
+
+          <div class="story-dropdown" id="storyDropdown">
+
+            <form
+              action="/stories/<%= story._id %>?_method=DELETE"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this story?')"
+            >
+              <button type="submit" class="story-delete-btn">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Delete</span>
+              </button>
+            </form>
+
+          </div>
+        </div>
+      <% } %>
+
+
+      <a href="/home" class="close-story">✕</a>
+
+    </header>
+
+    <!-- Media -->
+    <section class="story-media">
+
+      <% if (story.media.type === "video") { %>
+
+        <video
+          id="storyVideo"
+          src="<%= story.media.path %>"
+          autoplay
+          playsinline
+        ></video>
+
+      <% } else { %>
+
+        <img
+          id="storyImage"
+          src="<%= story.media.path %>"
+          alt="Story"
+        >
+
+      <% } %>
+
+      <!-- Previous / Next navigation -->
+      <button
+        type="button"
+        class="story-navigation story-previous"
+        aria-label="Previous story"
+        <%= previousStory ? "" : "disabled" %>
+      ></button>
+
+      <button
+        type="button"
+        class="story-navigation story-next"
+        aria-label="Next story"
+      ></button>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="story-viewer-footer">
+     <% if (isOwner) { %>
+      <button
+        type="button"
+        class="story-viewers-button"
+        id="storyViewersBtn"
+      >
+        <%= story.viewers.length %>
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+    <% } %>
+
+    </footer>
+
+  </main>
+  <% if (isOwner) { %>
+    <div class="viewers-overlay" id="viewersOverlay">
+      <div class="viewers-sheet" id="viewersSheet">
+
+        <div class="viewers-handle"></div>
+
+        <div class="viewers-header">
+          <h3>Story viewers</h3>
+
+          <button
+            type="button"
+            class="viewers-close"
+            id="viewersClose"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="viewers-count">
+          <%= story.viewers.length %> views
+        </div>
+
+        <div class="viewers-list">
+
+          <% if (story.viewers.length > 0) { %>
+
+            <% story.viewers.forEach(viewer => { %>
+              <a
+                href="/<%= encodeURIComponent(viewer.username) %>"
+                class="viewer-item"
+              >
+                <img
+                  src="<%= viewer.profilePicture || '/images/defaultUserIcon.png' %>"
+                  alt="<%= viewer.username %>"
+                  class="viewer-avatar"
+                >
+
+                <div class="viewer-info">
+                  <span class="viewer-username">
+                    <%= viewer.username %>
+                  </span>
+
+                  <% if (viewer.name) { %>
+                    <span class="viewer-name">
+                      <%= viewer.name %>
+                    </span>
+                  <% } %>
+                </div>
+
+                <% if (viewer.isVerified) { %>
+                  <span class="viewer-verified">✓</span>
+                <% } %>
+              </a>
+            <% }) %>
+
+          <% } else { %>
+
+            <div class="viewers-empty">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="38"
+                height="38"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+
+              <p>No views yet</p>
+            </div>
+
+          <% } %>
+
+        </div>
+      </div>
+    </div>
+  <% } %>
+  <script>
+    fetch("/stories/<%= story._id %>/view", {
+      method: "POST",
+    }).catch((error) => {
+      console.error("Could not register story view:", error);
+    });
+  </script>
+  <script>
+   const viewer = document.querySelector(".story-viewer");
+
+const nextUrl = viewer.dataset.nextUrl;
+const previousUrl = viewer.dataset.prevUrl;
+const mediaType = viewer.dataset.mediaType;
+
+const previousButton = document.querySelector(".story-previous");
+const nextButton = document.querySelector(".story-next");
+
+const video = document.getElementById("storyVideo");
+
+let storyTimer = null;
+let isNavigating = false;
+
+// توقف تایمر و ویدئو
+function stopStory() {
+  clearTimeout(storyTimer);
+
+  if (video) {
+    video.pause();
+  }
+}
+
+// رفتن به استوری بعدی
+function goToNextStory() {
+  if (isNavigating) return;
+
+  isNavigating = true;
+  stopStory();
+
+  window.location.href = nextUrl;
+}
+
+// رفتن به استوری قبلی
+function goToPreviousStory() {
+  if (!previousUrl || isNavigating) return;
+
+  isNavigating = true;
+  stopStory();
+
+  window.location.href = previousUrl;
+}
+
+// دکمه استوری قبلی
+previousButton.addEventListener("click", goToPreviousStory);
+
+// دکمه استوری بعدی
+nextButton.addEventListener("click", goToNextStory);
+
+// استوری تصویری: نمایش به مدت ۵ ثانیه
+if (mediaType === "image") {
+  storyTimer = setTimeout(goToNextStory, 5000);
+}
+
+// استوری ویدئویی
+if (mediaType === "video" && video) {
+  video.addEventListener("ended", goToNextStory);
+
+  video.addEventListener("error", () => {
+    if (!isNavigating) {
+      storyTimer = setTimeout(goToNextStory, 5000);
+    }
+  });
+}
+  </script>
+  <script>
+  const optionsBtn = document.getElementById("storyOptionsBtn");
+  const dropdown = document.getElementById("storyDropdown");
+
+  if (optionsBtn && dropdown) {
+    optionsBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      dropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".story-options-wrapper")) {
+        dropdown.classList.remove("show");
+      }
+    });
+  }
+  </script>
+  <script>
+    const viewersBtn = document.getElementById("storyViewersBtn");
+    const viewersOverlay = document.getElementById("viewersOverlay");
+    const viewersClose = document.getElementById("viewersClose");
+
+    if (viewersBtn && viewersOverlay) {
+      const closeViewers = () => {
+        viewersOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      };
+
+      viewersBtn.addEventListener("click", () => {
+        viewersOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      viewersClose.addEventListener("click", closeViewers);
+
+      viewersOverlay.addEventListener("click", (event) => {
+        if (event.target === viewersOverlay) {
+          closeViewers();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeViewers();
+        }
+      });
+}
+ 
+  </script>
+</body>
+</html>

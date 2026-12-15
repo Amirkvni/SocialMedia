@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Settings</title>
+
+  <link rel="stylesheet" href="/css/settings.css">
+    <link rel="stylesheet" href="/css/mobileSidebar.css" />
+
+</head>
+
+<body>
+  <%- include("../partials/mobile-sidebar", { activePage:"" }) %>
+  <div class="settings-layout">
+
+    <%- include('../partials/settings-sidebar', {
+      activePage: 'privacy'
+    }) %>
+
+    <main class="settings-content">
+    <%- include('./edit-privacy-form') %>
+    </main>
+
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  const updateEmailForm = document.getElementById("update-email-form");
+
+if (updateEmailForm) {
+  updateEmailForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submitButton = updateEmailForm.querySelector(
+      'button[type="submit"]'
+    );
+    const originalText = submitButton.textContent;
+
+    try {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+
+      // مرحله اول: ارسال ایمیل جدید و درخواست کد تأیید
+      const response = await fetch(updateEmailForm.action, {
+        method: "POST",
+        body: new URLSearchParams(new FormData(updateEmailForm)),
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Something went wrong.");
+      }
+
+      // مرحله دوم: نمایش پنجره ورود کد
+      const result = await Swal.fire({
+        title: "Verify your email",
+        text: "We've sent a 6-digit verification code to your new email address.",
+        input: "text",
+        inputPlaceholder: "Enter verification code",
+        inputAttributes: {
+          maxlength: 7,
+          inputmode: "numeric",
+          autocomplete: "one-time-code",
+        },
+        showCancelButton: true,
+        confirmButtonText: "Verify",
+        cancelButtonText: "Cancel",
+        allowOutsideClick: false,
+
+        inputValidator: (value) => {
+          if (!/^\d{6}$/.test(value || "")) {
+            return "Please enter a valid 6-digit code.";
+          }
+        },
+
+        preConfirm: async (code) => {
+          try {
+            const verifyResponse = await fetch(
+              "/accounts/verify-email",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-Requested-With": "XMLHttpRequest",
+                },
+                body: JSON.stringify({ code }),
+              }
+            );
+
+            const verifyData = await verifyResponse.json();
+
+            if (!verifyResponse.ok || !verifyData.success) {
+              Swal.showValidationMessage(
+                verifyData.message || "Verification failed."
+              );
+
+              return false;
+            }
+
+            return verifyData;
+          } catch (error) {
+            Swal.showValidationMessage(
+              "Could not verify the code. Please try again."
+            );
+
+            return false;
+          }
+        },
+      });
+
+      if (result.isConfirmed && result.value?.success) {
+        await Swal.fire({
+          icon: "success",
+          title: "Email Updated!",
+          text: result.value.message,
+          confirmButtonText: "OK",
+        });
+
+        window.location.reload();
+      }
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: error.message,
+      });
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+}
+</script>
+<script>
+  const updatePasswordForm = document.getElementById(
+  "update-password-form"
+);
+
+if (updatePasswordForm) {
+  updatePasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const submitButton = updatePasswordForm.querySelector(
+      'button[type="submit"]'
+    );
+
+    const originalText = submitButton.textContent;
+
+    try {
+      submitButton.disabled = true;
+      submitButton.textContent = "Updating...";
+
+      const response = await fetch(updatePasswordForm.action, {
+        method: "POST",
+        body: new URLSearchParams(
+          new FormData(updatePasswordForm)
+        ),
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Something went wrong.");
+      }
+
+      await Swal.fire({
+        icon: "success",
+        title: "Password Updated!",
+        text: data.message,
+        confirmButtonText: "OK",
+      });
+
+      updatePasswordForm.reset();
+
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Password Update Failed",
+        text: error.message,
+        confirmButtonText: "Try Again",
+      });
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+}
+</script>
+</body>
+</html>

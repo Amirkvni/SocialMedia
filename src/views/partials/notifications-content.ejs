@@ -1,0 +1,212 @@
+<header class="notifications-panel-header">
+
+    <div class="notifications-title-row">
+      <h2>Notifications</h2>
+      <% if (!isNotificationsPage) { %>
+        <button
+          type="button"
+          id="close-notifications"
+          class="notifications-close"
+          aria-label="Close notifications"
+        >
+          &times;
+        </button>
+      <% } %>
+      
+    </div>
+
+    <nav class="notification-filters" aria-label="Notification types">
+
+      <button type="button" class="notification-filter active" data-filter="all">
+        All
+      </button>
+
+      <button type="button" class="notification-filter" data-filter="comment">
+        Comments
+      </button>
+
+      <button type="button" class="notification-filter" data-filter="follow">
+        Follows
+      </button>
+
+      <button type="button" class="notification-filter" data-filter="mention">
+        Tags
+      </button>
+
+    </nav>
+
+  </header>
+
+<div class="notifications-list" id="notifications-list">
+
+  <!-- Follow Requests -->
+  <% if (followRequests && followRequests.length) { %>
+
+    <% followRequests.forEach(request => { %>
+
+      <article class="notification-item follow-request-item" data-type="follow">
+
+        <a
+          class="notification-avatar-link"
+          href="/<%= encodeURIComponent(request.sender.username) %>"
+        >
+          <img
+            class="notification-avatar"
+            src="<%= request.sender.profilePicture || 'images/defaultUserIcon.png' %>"
+            alt=""
+          />
+        </a>
+
+        <div class="notification-body">
+
+          <p class="notification-message">
+            <a href="/<%= encodeURIComponent(request.sender.username) %>">
+              <strong><%= request.sender.username %></strong>
+            </a>
+            <span>requested to follow you.</span>
+          </p>
+
+          <time class="notification-time">
+            <%= shortTime(request.createdAt) %>
+          </time>
+
+          <div class="follow-request-actions">
+
+            <form
+              action="/notifications/follow-requests/<%= request._id %>/accept"
+              method="POST"
+            >
+              <button type="submit" class="accept-button">
+                Accept
+              </button>
+            </form>
+
+            <form
+              action="/notifications/follow-requests/<%= request._id %>/delete"
+              method="POST"
+            >
+              <button type="submit" class="delete-button">
+                Delete
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    <% }) %>
+
+  <% } %>
+
+
+  <!-- Regular Notifications -->
+  <% if (notifications && notifications.length) { %>
+
+    <% notifications.forEach(notification => { %>
+
+      <article
+        class="notification-item"
+        data-type="<%= notification.type %>"
+      >
+
+        <a
+          class="notification-avatar-link"
+          href="/<%= encodeURIComponent(notification.sender.username) %>"
+        >
+          <img
+            class="notification-avatar"
+            src="<%= notification.sender.profilePicture || 'images/defaultUserIcon.png' %>"
+            alt=""
+          />
+        </a>
+
+        <div class="notification-body">
+
+          <p class="notification-message">
+
+            <a href="/<%= encodeURIComponent(notification.sender.username) %>">
+              <strong><%= notification.sender.username %></strong>
+            </a>
+
+            <% if (notification.type === "like") { %>
+              <span>liked your post.</span>
+
+            <% } else if (notification.type === "comment") { %>
+              <span>commented on your post.</span>
+
+            <% } else if (notification.type === "follow") { %>
+              <span>started following you.</span>
+
+            <% } else if (notification.type === "mention") { %>
+              <span>mentioned you.</span>
+            <% } %>
+
+          </p>
+
+          <% if (notification.comment) { %>
+            <p class="notification-comment-preview">
+              <%= notification.comment.text %>
+            </p>
+          <% } %>
+
+          <time class="notification-time">
+            <%= shortTime(notification.createdAt) %>
+          </time>
+
+        </div>
+
+        <% if (notification.post && notification.post.media) { %>
+
+          <a
+            href="/posts/<%= notification.post._id %>"
+            class="notification-post-link"
+          >
+
+            <% if (notification.post.media.type === "video") { %>
+              <video
+                src="/images/posts/<%= notification.post.media.filename %>"
+                class="notification-post-image"
+                muted
+              ></video>
+            <% } else { %>
+              <img
+                src="/images/posts/<%= notification.post.media.filename %>"
+                class="notification-post-image"
+                alt="Related post"
+              />
+            <% } %>
+
+          </a>
+
+        <% } %>
+
+      </article>
+
+    <% }) %>
+
+  <% } %>
+
+
+  <!-- Empty State -->
+  <% if (
+    (!notifications || notifications.length === 0) &&
+    (!followRequests || followRequests.length === 0)
+  ) { %>
+
+    <div class="notifications-empty" id="notifications-empty">
+
+      <div class="notifications-empty-icon">♡</div>
+
+      <h3>Activity on your account</h3>
+
+      <p>
+        When someone interacts with you, you'll see it here.
+      </p>
+
+    </div>
+
+  <% } %>
+
+</div>

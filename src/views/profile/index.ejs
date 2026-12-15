@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Profile | <%= page.name %></title>
+
+    <link rel="stylesheet" href="/css/mobileSidebar.css" />
+
+    <link rel="stylesheet" href="/css/profile.css" />
+
+
+
+  </head>
+
+
+
+  <body>
+
+
+
+
+
+
+    <!-- Main -->
+
+
+
+    <main id="profile-container" class="container flex">
+      <%- include("../partials/narrow-sidebar") %>
+    <%- include("../partials/mobile-sidebar",{ activePage: "" }) %>
+
+
+
+      <!-- Content -->
+
+      <section id="profile-content" class="profile-content">
+
+
+
+        <!-- Profile -->
+
+        <div id="profile-details-card" class="shadow">
+
+
+
+          <!-- Profile Header image -->
+
+          <header class="profile-header">
+
+
+
+            <img
+
+              src="/images/feed-6.jpg"
+
+              class="absolute cover z-0"
+
+              alt=""
+
+            />
+
+
+
+            <!-- Profile Image -->
+
+            <% if (!isBlockedByMe && !hasBlockedMe && hasAccess && stories.length > 0) { %>
+
+              <% stories.forEach(item => { %>
+
+
+
+                <a class="profile-pic-card" href="/stories/<%= encodeURIComponent(item.user.username) %>/<%= item.stories[0]._id %>">
+
+
+
+
+
+              <img
+
+                src="<%= page.profilePicture || 'images/defaultUserIcon.png' %>"
+
+                class="profile-pic story-border"
+
+                alt="Profile picture"
+
+              />
+
+            </a>
+
+
+
+              <% }) %>
+
+            <% }else { %>
+
+
+
+
+
+            <span class="profile-pic-card">
+
+              <img
+
+                src="<%= page.profilePicture || 'images/defaultUserIcon.png' %>"
+
+                class="profile-pic"
+
+                alt="Profile picture"
+
+              />
+
+            </span>
+
+            <% } %>
+
+
+
+          </header>
+
+
+
+          <div class="profile-main">
+
+
+
+            <!-- Profile Content -->
+
+            <div class="flex justify-between profile-info-row">
+
+
+
+              <div>
+
+
+
+                <!-- Profile username -->
+
+                <h4 id="profile-username" class="text-xl font-Poppins-Bold">
+
+                  <%= page.name %>
+
+                </h4>
+
+
+
+                <!-- Profile id -->
+
+                <p id="profile-id">@<%= page.username %></p>
+
+
+
+                <!-- Profile Caption -->
+
+                <p class="mt-4" id="profile-caption">
+
+                  <%= page.biography || "" %>
+
+                </p>
+
+
+
+                <!-- Profile Followers/Following count -->
+
+                <div class="flex items-center gap-4 mt-4">
+
+                <div
+                  id="postsCount"
+                  class="flex items-center cursor-pointer gap-1"
+                >
+                  <span class="count"><%= postsCount %></span>
+                  <span class="text-gray-700">Posts</span>
+                </div>
+
+                  <% if (hasAccess) { %>
+
+                    <div
+                      class="flex items-center cursor-pointer gap-1"
+                      id="followers"
+                    >
+                      <span class="count"><%= userFollowers.length %></span>
+                      <span class="text-gray-700">Followers</span>
+                    </div>
+
+                    <div
+                      class="flex items-center cursor-pointer gap-1"
+                      id="followings"
+                    >
+                      <span class="count"><%= userFollowings.length %></span>
+                      <span class="text-gray-700">Following</span>
+                    </div>
+
+                  <% } else { %>
+
+                    <div class="flex items-center gap-1 cursor-default">
+                      <span class="count"><%= userFollowers.length %></span>
+                      <span class="text-gray-700">Followers</span>
+                    </div>
+
+                    <div class="flex items-center gap-1 cursor-default">
+                      <span class="count"><%= userFollowings.length %></span>
+                      <span class="text-gray-700">Following</span>
+                    </div>
+
+                  <% } %>
+
+                </div>
+
+
+
+              </div>
+
+
+
+              <!-- Manage / Follow / Unfollow / Message -->
+
+              
+              <div class="profile-actions" style="display: flex; align-items: center; gap: 8px; position: relative;">
+
+                <% if (user._id.toString() === currentUser._id.toString()) { %>
+
+                  <a href="/accounts/edit" class="min-w-max flex items-center gap-1 manage-button">
+                    <span>Edit profile</span>
+                  </a>
+
+                <% } else if (!hasBlockedMe) { %>
+
+                  <% if (!isBlockedByMe) { %>
+
+                    <% if (followed) { %>
+
+                      <button
+                        type="button"
+                        class="unfollow-button font-Poppins-Bold follow-toggle-button"
+                        data-action="unfollow"
+                        data-username="<%= username %>"
+                      >
+                        Unfollow
+                      </button>
+
+                      <form action="/direct/start/<%= encodeURIComponent(username) %>" method="GET">
+                        <button type="submit" class="message-button">Message</button>
+                      </form>
+
+                    <% } else if (followRequestSent) { %>
+
+                      <button type="button" class="requested-button" disabled>
+                        Requested
+                      </button>
+
+                    <% } else { %>
+
+                      <button
+                        type="button"
+                        class="follow-button font-Poppins-Bold follow-toggle-button"
+                        data-action="follow"
+                        data-username="<%= username %>"
+                      >
+                        Follow
+                      </button>
+
+                    <% } %>
+
+                  <% } %>
+
+                  <div class="user-actions-wrapper">
+                    <button
+                      type="button"
+                      class="user-actions-toggle"
+                      id="user-actions-toggle"
+                      aria-label="More profile actions"
+                      aria-expanded="false"
+                      aria-controls="user-actions-menu"
+                    >
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                        <circle cx="5" cy="12" r="1.8" />
+                        <circle cx="12" cy="12" r="1.8" />
+                        <circle cx="19" cy="12" r="1.8" />
+                      </svg>
+                    </button>
+
+                    <div class="user-actions-menu" id="user-actions-menu">
+
+                      <% if (isBlockedByMe) { %>
+                        <button
+                          type="button"
+                          class="user-action-button block-action"
+                          id="unblock-user-button"
+                          data-block-action="unblock"
+                        >
+                          <i class="fa-solid fa-ban" aria-hidden="true"></i>
+                          <span>Unblock</span>
+                        </button>
+                      <% } else { %>
+                        <button
+                          type="button"
+                          class="user-action-button block-action"
+                          id="block-user-button"
+                          data-block-action="block"
+                        >
+                          <i class="fa-solid fa-ban" aria-hidden="true"></i>
+                          <span>Block</span>
+                        </button>
+                      <% } %>
+
+                      <div class="user-actions-divider"></div>
+
+                      <button type="button" class="user-action-button report-action" id="report-user-button">
+                        <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                        <span>Report</span>
+                      </button>
+
+                    </div>
+                  </div>
+
+                <% } %>
+
+              </div>
+
+
+              </div>
+
+
+
+
+
+          </div>
+
+
+
+        </div>
+
+
+
+        <!-- Feeds / Posts -->
+
+        <div id="profile-feeds">
+
+
+
+          <header
+
+            id="buttons-container"
+
+            class="flex items-center"
+
+          ></header>
+
+
+
+          <!-- Feeds -->
+
+          <div id="feeds-container">
+
+
+
+            <div class="posts-grid">
+
+
+
+              <% if (hasBlockedMe) { %>
+                <p class="empty-posts">This profile is unavailable.</p>
+              <% } else if (isBlockedByMe) { %>
+                <p class="empty-posts">You have blocked this user.</p>
+              <% } else if (!hasAccess) { %>
+                <p class="empty-posts">
+                  This profile is private.
+                  Follow to see their photos and videos.
+                </p>
+              <% } else if (posts.length === 0) { %>
+                <p class="empty-posts">No posts yet.</p>
+              <% } else { %>
+                <!-- Posts -->
+                <% posts.forEach(post => { %>
+
+
+
+                  <a
+
+                    href="/posts/<%= post._id %>"
+
+                    class="grid-post"
+
+                  >
+
+
+
+                    <% if (post.media.type === "video") { %>
+
+
+
+                      <video
+
+                        class="tweet-video"
+
+                        muted
+
+
+
+                        preload="metadata"
+
+                      >
+
+                        <source src="<%= post.media.path %>" />
+
+                      </video>
+
+
+
+                    <% } else { %>
+
+
+
+                      <img
+
+                        src="<%= post.media.path %>"
+
+                        class="grid-post-media"
+
+                        alt="Post"
+
+                        loading="lazy"
+
+                      >
+
+
+
+                    <% } %>
+
+
+
+                    <div class="grid-post-overlay">
+
+
+
+                      <div class="grid-post-stats">
+
+
+
+                        <!-- Likes -->
+
+                        <span>
+
+                          <svg viewBox="0 0 24 24" width="22" height="22"
+
+                            fill="currentColor" aria-hidden="true">
+
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/>
+
+                          </svg>
+
+
+
+                          <%= post.likesCount || 0 %>
+
+                        </span>
+
+
+
+                        <!-- Comments -->
+
+                        <span>
+
+                          <svg viewBox="0 0 24 24" width="22" height="22"
+
+                            fill="currentColor" aria-hidden="true">
+
+                            <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/>
+
+                          </svg>
+
+
+
+                          <%= post.commentsCount || 0 %>
+
+                        </span>
+
+
+
+                        <!-- Shares -->
+
+                        <span>
+
+                          <svg xmlns="http://www.w3.org/2000/svg"
+
+                            width="24" height="24" viewBox="0 0 24 24"
+
+                            fill="none" stroke="currentColor"
+
+                            stroke-width="1.8" stroke-linecap="round"
+
+                            stroke-linejoin="round">
+
+                            <path d="M22 2L11 13" />
+
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+
+                          </svg>
+
+
+
+                          <%= post.sharesCount || 0 %>
+
+                        </span>
+
+
+
+                      </div>
+
+                    </div>
+
+
+
+                  </a>
+
+
+
+                <% }) %>
+
+
+
+              <% } %>
+
+
+
+            </div>
+
+
+
+          </div>
+
+
+
+          <!-- Footer -->
+
+          <footer></footer>
+
+
+
+        </div>
+
+
+
+      </section>
+
+
+
+    </main>
+
+
+
+
+
+
+
+    <!-- Footer -->
+
+    <footer class="flex items-center gap-2"></footer>
+
+
+
+     <!-- Modal -->
+
+    <section id="modal" class="modal-screen"
+      data-profile-username="<%= page.username %>"
+
+    >
+  <section id="modal-card">
+
+    <header id="modal-header">
+      <div id="modal-title">Followers</div>
+
+      <button type="button" id="close-modal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </header>
+
+    <div id="follow-list-content">
+
+      <div id="follow-list-loading" hidden>
+        Loading...
+      </div>
+
+      <div id="follow-list-results"></div>
+
+      <div id="follow-list-empty" hidden>
+        No users found.
+      </div>
+
+      <div id="follow-list-error" hidden>
+        Something went wrong.
+      </div>
+
+    </div>
+
+  </section>
+</section>
+
+
+
+    <!-- Scripts -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/profile.js"></script>
+
+    <script>
+      const flashError = <%- JSON.stringify(locals.messages?.error || "") %>;
+      const flashSuccess = <%- JSON.stringify(locals.messages?.success || "") %>;
+
+      if (flashError) {
+        Swal.fire({ title: flashError, icon: "error", confirmButtonText: "Try Again" });
+      } else if (flashSuccess) {
+        Swal.fire({ title: flashSuccess, icon: "success", confirmButtonText: "Huraaa 😍" });
+      }
+    </script>
+
+
+
+    <script>
+
+
+
+let currentRequest = null;
+
+
+
+
+
+document.querySelectorAll(".grid-post video").forEach((video) => {
+
+  video.addEventListener("click", () => {
+
+    const postId = video.closest(".grid-post").getAttribute("href").split("/").pop();
+
+
+
+    sessionStorage.setItem(
+
+      `post-video-time-${postId}`,
+
+      video.currentTime
+
+    );
+
+  });
+
+});
+
+
+
+
+
+    </script>
+
+    
+
+
+
+<script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const actionsToggle = document.getElementById("user-actions-toggle");
+        const actionsMenu = document.getElementById("user-actions-menu");
+        const blockActionButton = document.querySelector("[data-block-action]");
+        const reportButton = document.getElementById("report-user-button");
+
+        if (actionsToggle && actionsMenu) {
+          actionsToggle.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const isOpen = actionsMenu.classList.toggle("active");
+            actionsToggle.setAttribute("aria-expanded", String(isOpen));
+          });
+
+          document.addEventListener("click", (event) => {
+            if (!event.target.closest(".user-actions-wrapper")) {
+              actionsMenu.classList.remove("active");
+              actionsToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+              actionsMenu.classList.remove("active");
+              actionsToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        if (blockActionButton) {
+          blockActionButton.addEventListener("click", async () => {
+            const userId = <%- JSON.stringify(user._id.toString()) %>;
+            const isUnblock = blockActionButton.dataset.blockAction === "unblock";
+
+            const confirmation = await Swal.fire({
+              title: isUnblock ? "Unblock this user?" : "Block this user?",
+              text: isUnblock
+                ? "This user will be able to interact with you again."
+                : "They won't be able to interact with you.",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonText: isUnblock ? "Unblock" : "Block",
+              cancelButtonText: "Cancel",
+              reverseButtons: true,
+            });
+
+            if (!confirmation.isConfirmed) return;
+
+            blockActionButton.disabled = true;
+
+            try {
+              const response = await fetch(`/blocks/${encodeURIComponent(userId)}`, {
+                method: isUnblock ? "DELETE" : "POST",
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+              });
+
+              const data = await response.json();
+              if (!response.ok || !data.success) {
+                throw new Error(data.message || "Something went wrong.");
+              }
+
+              await Swal.fire({
+                icon: "success",
+                title: isUnblock ? "Unblocked!" : "Blocked!",
+                text: data.message,
+                confirmButtonText: "OK",
+              });
+
+              window.location.reload();
+            } catch (error) {
+              blockActionButton.disabled = false;
+              await Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: error.message || "Something went wrong.",
+              });
+            }
+          });
+        }
+
+        // Report UI is a placeholder until the report endpoint is connected.
+        if (reportButton) {
+          reportButton.addEventListener("click", () => {
+            Swal.fire({
+              icon: "info",
+              title: "Report",
+              text: "Report functionality has not been implemented yet.",
+            });
+          });
+        }
+      });
+    </script>
+<script>
+
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest(".follow-toggle-button");
+
+  if (!button) return;
+
+  const username = button.dataset.username;
+  const action = button.dataset.action;
+
+  const endpoint = `/${encodeURIComponent(username)}/${action}`;
+
+  button.disabled = true;
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "X-Requested-With": "XMLHttpRequest",
+      },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Something went wrong.");
+    }
+
+    if (data.status === "following") {
+      button.textContent = "Unfollow";
+      button.className = "unfollow-button font-Poppins-Bold follow-toggle-button";
+      button.dataset.action = "unfollow";
+
+    } else if (data.status === "requested") {
+      button.textContent = "Requested";
+      button.className = "requested-button";
+      button.disabled = true;
+      button.removeAttribute("data-action");
+      button.classList.remove("follow-toggle-button");
+      return;
+
+    } else if (data.status === "not-following") {
+      button.textContent = "Follow";
+      button.className = "follow-button font-Poppins-Bold follow-toggle-button";
+      button.dataset.action = "follow";
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: error.message,
+    });
+
+  } finally {
+    if (button.isConnected) {
+      button.disabled = false;
+    }
+  }
+});
+
+</script>
+    </body>
+
+</html>
